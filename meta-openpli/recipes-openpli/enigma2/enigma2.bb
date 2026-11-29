@@ -35,6 +35,7 @@ RDEPENDS:${PN}:append:libc-glibc = " \
 	"
 
 RRECOMMENDS:${PN} = " \
+	enigma2-plugin-skins-pli-hd \
 	enigma2-plugin-skins-e2darkos \
 	hotplug-e2-helper \
 	${@bb.utils.contains("MACHINE", "dm8000", "", "ofgwrite", d)} \
