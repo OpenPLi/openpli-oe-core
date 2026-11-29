@@ -254,7 +254,6 @@ OPTIONAL_ENIGMA2_PACKAGES = " \
 	enigma2-plugin-extensions-iptv-org-playlists \
 	enigma2-plugin-systemplugins-terrestrialbouquet \
 	enigma2-plugin-security-firewall \
-	enigma2-plugin-skins-pli-hd \
 	enigma2-plugin-skins-pli-hd-fullnight \
 	enigma2-plugin-skins-pli-fullnight-hd \
 	enigma2-plugin-skins-simple-gray \
