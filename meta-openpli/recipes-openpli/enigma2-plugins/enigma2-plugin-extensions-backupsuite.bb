@@ -1,32 +1,43 @@
-DESCRIPTION = "Backup Suite"
+SUMMARY = "Backup Suite for Enigma2"
+DESCRIPTION = "Plugin to create full backups of the Enigma2 image on your set-top box."
+HOMEPAGE = "https://github.com/Belfagor2005/BackupSuite"
+SECTION = "base"
+MAINTAINER = "Pedro Newbie <pedro.newbie@gmail.com>"
+
 LICENSE = "GPL-3.0-only"
-AUTHOR = "Pedro Newbie <pedro.newbie@gmail.com>"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=db95b6e40dc7d26d8308b6b7375637b6"
 
-SRC_ORIGIN ?= "git://github.com/persianpros/BackupSuite-PLi.git;protocol=https;branch=master"
-SRC_URI := "${SRC_ORIGIN} "
-
-# don't inherit allarch, it can't work with arch-dependent RDEPENDS
-inherit gitpkgv setuptools3-openplugins gettext python3-compileall
-
-RDEPENDS:${PN} = " \
-	mtd-utils \
-	mtd-utils-ubifs \
-	zip \
-	${@bb.utils.contains("IMAGE_FSTYPES", "tar.bz2", "bzip2" , "", d)} \
-	${@bb.utils.contains("MACHINE", "dm8000", "dreambox-buildimage mtd-utils-jffs2" , "ofgwrite", d)} \
-	"
+SRC_URI = "git://github.com/Belfagor2005/BackupSuite.git;protocol=https;branch=main"
 
 S = "${WORKDIR}/git"
 
 PV = "git"
-PKGV = "git${GITPKGV}"
+PKGV = "${GITPKGVTAG}"
 
-do_install:append() {
-	find "${D}" -name '*.sh' -exec chmod a+x '{}' ';'
+inherit gittag gettext python3-compileall
+
+RDEPENDS:${PN} = " \
+    bzip2 \
+    mtd-utils \
+    mtd-utils-ubifs \
+    tar \
+    ${@bb.utils.contains("MACHINE", "dm8000", "dreambox-buildimage mtd-utils-jffs2", "ofgwrite", d)} \
+"
+
+RRECOMMENDS:${PN} = "zip"
+
+do_configure[noexec] = "1"
+do_compile[noexec] = "1"
+
+do_install() {
+    install -d ${D}${libdir}/enigma2/python/Plugins/Extensions
+    cp -a --no-preserve=ownership \
+        ${S}/usr/lib/enigma2/python/Plugins/Extensions/BackupSuite \
+        ${D}${libdir}/enigma2/python/Plugins/Extensions/
+
+    # Skripte ausfuehrbar machen (im Repo sind sie 0644)
+    find ${D}${libdir}/enigma2/python/Plugins/Extensions/BackupSuite \
+        -name '*.sh' -exec chmod 0755 {} +
 }
 
-python populate_packages:prepend() {
-    enigma2_plugindir = bb.data.expand('${libdir}/enigma2/python/Plugins', d)
-    do_split_packages(d, enigma2_plugindir, '^(\w+/\w+)/[a-zA-Z0-9_]+.*$', 'enigma2-plugin-%s', 'Enigma2 Plugin: %s', recursive=True, match_path=True, prepend=True)
-}
+FILES:${PN} = "${libdir}/enigma2/python/Plugins/Extensions/BackupSuite"
