@@ -80,8 +80,8 @@ IMAGE_INSTALL += " \
 	e2fsprogs-mke2fs \
 	e2fsprogs-tune2fs \
 	enigma2 \
-	${@bb.utils.contains_any('MACHINE', 'et4000 et5000 sh1 hd500c hd1100 lc', 'enigma2-plugin-skins-pli-hd', '', d)} \
-	${@bb.utils.contains_any('MACHINE', 'et4000 et5000 sh1 hd500c hd1100 lc', '', 'enigma2-plugin-skins-e2darkos', d)} \
+	${@bb.utils.contains_any('MACHINE', 'et4x00 et5x00 sh1 hd500c hd1100 lc', 'enigma2-plugin-skins-pli-hd', '', d)} \
+	${@bb.utils.contains_any('MACHINE', 'et4x00 et5x00 sh1 hd500c hd1100 lc', '', 'enigma2-plugin-skins-e2darkos', d)} \
 	fakelocale \
 	fuse-exfat \
 	hdparm \
