@@ -34,8 +34,8 @@ RDEPENDS:${PN}:append:libc-glibc = " \
 	"
 
 RRECOMMENDS:${PN} = " \
-	${@bb.utils.contains_any('MACHINE', 'et4000 et5000 sh1 hd500c hd1100 lc', 'enigma2-plugin-skins-pli-hd', '', d)} \
-	${@bb.utils.contains_any('MACHINE', 'et4000 et5000 sh1 hd500c hd1100 lc', '', 'enigma2-plugin-skins-e2darkos', d)} \
+	${@bb.utils.contains_any('MACHINE', 'et4x00 et5x00 sh1 hd500c hd1100 lc', 'enigma2-plugin-skins-pli-hd', '', d)} \
+	${@bb.utils.contains_any('MACHINE', 'et4x00 et5x00 sh1 hd500c hd1100 lc', '', 'enigma2-plugin-skins-e2darkos', d)} \
 	hotplug-e2-helper \
 	${@bb.utils.contains("MACHINE", "dm8000", "", "ofgwrite", d)} \
 	virtual-enigma2-mediaservice \
