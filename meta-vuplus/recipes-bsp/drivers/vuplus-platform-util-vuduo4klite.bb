@@ -9,15 +9,14 @@ COMPATIBLE_MACHINE = "^(vuduo4klite)$"
 KV = "4.1.20"
 
 PV = "${KV}+${SRCDATE}"
-# update sysvinit for startup default LCD brightness
-PR = "r3"
+PR = "r0"
 
 PROVIDES += "vuplus-platform-util"
 RPROVIDES:${PN} += "vuplus-platform-util"
 
-SRCDATE = "20260728"
-SRC_URI[md5sum] = "d16622d0ababdbd7ef7f7b41ff0c61b9"
-SRC_URI[sha256sum] = "8384c6e092a9933a3c34c061bb0e364211bc11ce1acf74024d871aaad0120555"
+SRCDATE = "20261026"
+SRC_URI[md5sum] = "b7e5d2421ef06ddcf15203e41f529d30"
+SRC_URI[sha256sum] = "24f34ab13d4c21a87e6191861d13a39264d4fd079e1ab1369d6bb004ec3aaf77"
 
 SRC_URI = "http://downloads.openpli.org/archive/vuplus/platform-util-${MACHINE}-with-keypatch-${SRCDATE}${PR}.zip"
 
