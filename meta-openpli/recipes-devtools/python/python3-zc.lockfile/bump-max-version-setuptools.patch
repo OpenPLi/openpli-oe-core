@@ -1,0 +1,13 @@
+diff --git a/pyproject.toml b/pyproject.toml
+index c436071..fdac995 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -2,7 +2,7 @@
+ # https://github.com/zopefoundation/meta/tree/master/src/zope/meta/pure-python
+ [build-system]
+ requires = [
+-    "setuptools >= 78.1.1,< 82",
++    "setuptools >= 78.1.1,< 83",
+     "wheel",
+ ]
+ build-backend = "setuptools.build_meta"
