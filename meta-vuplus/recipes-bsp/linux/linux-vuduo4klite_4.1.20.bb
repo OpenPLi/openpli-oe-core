@@ -58,6 +58,7 @@ SRC_URI += "http://downloads.openpli.org/archive/vuplus/vuplus-linux-${PV}-${SRC
     file://0003-uaccess-dont-mark-register-as-const.patch \
     file://add-partition-specific-uevent-callbacks-for-partition-info.patch \
     file://linux3.4-ARM-8933-1-replace-Sun-Solaris-style-flag-on-section_l.patch \
+    file://sata-phy-reset.patch \
 "
 
 inherit kernel machine_kernel_pr
