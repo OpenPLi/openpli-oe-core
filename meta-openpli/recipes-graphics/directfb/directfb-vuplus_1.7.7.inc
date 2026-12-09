@@ -41,7 +41,7 @@ SRC_URI:append:class-target = " \
 	file://vuplus-conf.patch \
 	file://vuplus-prevent-VT.patch \
 	file://disable_linux_input_patch.diff \
-	http://downloads.openpli.org/archive/vuplus/directfb/${GFX_FILE};name=gfxdriver.${MACHINE} \
+	http://downloads.openpli.org/archive/vuplus/${GFX_FILE};name=gfxdriver.${MACHINE} \
 "
 
 EXTRA_OECONF:append:class-target = "\
