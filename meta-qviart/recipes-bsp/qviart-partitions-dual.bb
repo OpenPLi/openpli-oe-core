@@ -32,6 +32,7 @@ do_install() {
     install -m 0644 ${S}/bootargs.bin ${D}/usr/share/bootargs.bin
     install -m 0755 -d ${D}${sysconfdir}/init.d
     install -m 0755 ${WORKDIR}/flash-updater ${D}${sysconfdir}/init.d/flash-updater
+    install -d ${DEPLOY_DIR_IMAGE}
     install -m 0755 ${S}/apploader.bin ${DEPLOY_DIR_IMAGE}/apploader.bin
 }
 
