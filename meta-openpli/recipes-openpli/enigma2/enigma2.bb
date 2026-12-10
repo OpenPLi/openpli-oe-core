@@ -113,7 +113,7 @@ inherit gitpkgv setuptools3 python3targetconfig
 PV = "${PYTHON_BASEVERSION}+git"
 PKGV = "${PYTHON_BASEVERSION}+git${GITPKGV}"
 
-ENIGMA2_BRANCH ?= "scarthgap"
+ENIGMA2_BRANCH ?= "wrynose"
 
 # make the origin overridable from OE config, for local mirroring
 SRC_ORIGIN ?= "git://github.com/OpenPLi/enigma2.git;protocol=https"
