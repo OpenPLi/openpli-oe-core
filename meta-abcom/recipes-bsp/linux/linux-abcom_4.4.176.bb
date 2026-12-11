@@ -22,8 +22,6 @@ SRC_URI = "http://downloads.openpli.org/archive/hisilicon/linux-${KERNEL_RELEASE
 	file://fix-build-with-binutils-2.41.patch \
 "
 
-S = "${WORKDIR}/linux-${PV}"
-
 export OS = "Linux"
 KERNEL_OBJECT_SUFFIX = "ko"
 KERNEL_IMAGEDEST = "tmp"
@@ -34,12 +32,12 @@ FILES:${KERNEL_PACKAGE_NAME}-image = "/${KERNEL_IMAGEDEST}/findkerneldevice.sh"
 
 kernel_do_configure:prepend() {
 	install -d ${B}/usr
-	install -m 0644 ${WORKDIR}/initramfs-subdirboot.cpio.gz ${B}/
+	install -m 0644 ${UNPACKDIR}/initramfs-subdirboot.cpio.gz ${B}/
 }
 
 kernel_do_install:append() {
 	install -d ${D}/${KERNEL_IMAGEDEST}
-	install -m 0755 ${WORKDIR}/findkerneldevice.sh ${D}/${KERNEL_IMAGEDEST}
+	install -m 0755 ${UNPACKDIR}/findkerneldevice.sh ${D}/${KERNEL_IMAGEDEST}
 }
 
 pkg_postinst:kernel-image() {
