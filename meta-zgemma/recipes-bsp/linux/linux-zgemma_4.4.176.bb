@@ -45,9 +45,6 @@ SRC_URI:append:i55se = " \
 	file://0001-mmc-switch-1.8V.patch \
 "
 
-S = "${WORKDIR}/linux-${PV}"
-
-
 FILES:${KERNEL_PACKAGE_NAME}-image = "/${KERNEL_IMAGEDEST}/findkerneldevice.sh"
 FILES:${KERNEL_PACKAGE_NAME}-image:nand = " "
 RDEPENDS:${KERNEL_PACKAGE_NAME}-image:nand += "mtd-utils"
@@ -64,7 +61,7 @@ INSTALL_FINDKERNELDEVICE:nand = "0"
 kernel_do_install:append() {
     if [ "${INSTALL_FINDKERNELDEVICE}" = "1" ]; then
         install -d ${D}/${KERNEL_IMAGEDEST}
-        install -m 0755 ${WORKDIR}/findkerneldevice.sh ${D}/${KERNEL_IMAGEDEST}
+        install -m 0755 ${UNPACKDIR}/findkerneldevice.sh ${D}/${KERNEL_IMAGEDEST}
     fi
 }
 
