@@ -33,10 +33,13 @@ export GOPATH
 
 TARGET_CC_ARCH += "${LDFLAGS}"
 
+GO_BUILD_FLAGS = ""
+GO_BUILD_FLAGS:mipsel = "-extldflags -no-pie"
+
 do_compile() {
     GOPROXY=https://proxy.golang.org,direct
     export GOPROXY
-    ${TARGET_PREFIX}go build
+    ${TARGET_PREFIX}go build -ldflags "${GO_BUILD_FLAGS}"
     chmod -R +w "$GOPATH"
 }
 
