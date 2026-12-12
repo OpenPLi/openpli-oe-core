@@ -5,6 +5,9 @@ KV = "3.14.28"
 SRCDATE = "20250706"
 SRCDATE_PR = "r1"
 
+VENDOR_DRIVER_FIX_PROFILE = "vuplus4k"
+require recipes-bsp/vendor-driver-fixes/vendor-driver-fixes.inc
+
 pkg_postinst:${PN}:append () {
 	if [ ! -f $D/lib/modules/${KERNEL_VERSION}/extra/dvb-bcm.ko ]; then
 		ln -s /lib/modules/${KERNEL_VERSION}/extra/dvb-bcm7252s.ko $D/lib/modules/${KERNEL_VERSION}/extra/dvb-bcm.ko

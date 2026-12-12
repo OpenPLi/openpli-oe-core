@@ -1,0 +1,216 @@
+Build-time vendor driver fixes
+=============================
+
+Enabled only by these recipes:
+  gigablue-platform-util-gb7252pro: dvb_init judder, DVB ACM/gamma/IR repeat, Nexus HLG
+  vuplus-platform-util-vuduo4klite: dvb_init judder, DVB ACM/gamma/IR repeat, Nexus HLG
+  vuplus-dvb-proxy-vuultimo4k, -vuduo4kse: DVB gamma, DD+ / DTS-HD audio,
+  video window at 2160p25 (profiles ultimo4k and vuduo4kse)
+  vuplus-dvb-proxy-vuduo4k, -vusolo4k, -vuuno4k, -vuuno4kse,
+  -vuzero4k: video window at 2160p25 (profile vuplus4k)
+
+The recipes require vendor-driver-fixes.inc and select a fix profile.
+do_install first installs the vendor originals, then the append patches ${D}.
+Downloads, their checksums and files under ${S} remain unchanged. Each repeated
+install starts from the originals, including for the non-idempotent dvb_init fix.
+Python runs on the build host through python3native, never on the receiver.
+An unsuccessful patch aborts the task; original/output hashes are in the log.
+No Patcher scripts are installed in the resulting image.
+
+The Lite/Pro init scripts already copy the package's /home/root/platform files
+to the runtime locations on first boot. Patch that package source once rather
+than distributing loose copies of modules to several image paths.
+
+The patched DVB proxy recipes carry a local PR suffix. The shared DVB proxy download
+URL uses SRCDATE.SRCDATE_PR instead of PR so package revisions do not change the
+vendor archive name. Other proxy recipes retain their current download names.
+
+Supplied patchers and their source references:
+  patch_dvb_init.py, patch_dvb_acm.py:
+    from "lite and pro patched drivers.rar"
+  patch_dvb_gamma.py:
+    from "pro - lite -patch_dvb_gamma (2).py"
+  patch_dvb_ir.py:
+    smooth IR key autorepeat (kernel software autorepeat), see its docstring
+  patch_nexus_hlg.py:
+    from "patch_nexus_hlg.py", extended for Pro 20261020 as documented below
+  patch_dvb_bcm7444_gamma.py:
+    from "patch_dvb_bcm7444_gamma Ultimo4K.py"
+  patch_dvb_video_window.py:
+    full size video window at 3840x2160p25, see its docstring and below
+  patch_dvb_bcm7444_audio.py:
+    DD+ reconnect, DTS-HD passthrough and audio output timebase for
+    Ultimo 4K / Duo 4K SE,
+    see its docstring and below
+
+The newer gamma scripts report new streams even when their gamma is unchanged.
+Their already-patched detection does not distinguish the older gamma variant;
+always run this integration on freshly installed original vendor files.
+The optional VideoEnhancement pep_split interface is repurposed as gamma.
+Gamma proc reporting in these patchers covers vmpeg/0, not additional decoders.
+The unrelated Duo ZIP is deliberately excluded.
+
+Validation on 2026-10-09
+------------------------
+All three recipes parsed with the buildhost's BitBake parser and native Python
+dependency. Source URLs and file search paths were checked. The expanded
+do_install shell bodies were executed twice for each recipe against extracted
+vendor archives, including existing config/stcbind installation steps.
+All seven output hashes matched the previously verified reference outputs;
+all unpacked originals stayed unchanged. Unsupported input caused a fatal task
+failure. This validates installation integration, not a complete image build or
+runtime hardware behavior of the combined fixes.
+
+Archive SHA256:
+  Pro 20260807.r0:
+    14641bc40d2ad014b2419bb46939973a827683bae51bf0f493da7b8fe7403325
+  Lite 20260911:
+    239dc10f9abdce9d963bd2e94cc0111bfb3ee2d545e501f62a1b18d9dd7de1f8
+  Ultimo 20250706.r2:
+    bb10691d361812bcfb9eaea541ae85f2a72d3956ab74c64406088583b39e818a
+
+Output SHA256:
+  Pro dvb_init:
+    9577d2baa29325ca68d934ee76394b5eca4dd7e27aa4d316d9d76ff63af6c5d8
+  Pro dvb.ko (ACM + new gamma):
+    c9a9265fad2bfbe41ecd973527d43ffb47ac6ac4d1625eaf2bedf1b323992bda
+  Pro nexus.ko:
+    f89e0b3a536262eba056615f5ec7f63c84e41a1b7010a1a935c6ca22b1202fac
+  Lite dvb_init:
+    100db6f42e482466dc0a397956a0c8496c4ef7cec2c65543ffac4ca8390b7541
+  Lite dvb.ko (ACM + new gamma):
+    2b1ed1b9f3544d752521aa37c4a6abab3df8fc8534c83b26f132a21d3baec781
+  Lite nexus.ko:
+    35fb7b02cae2880a5081713d6d819573667829e897db2559fe69e65b5e34cc81
+  Ultimo dvb-bcm7444.ko (new gamma, no debug):
+    a9b6d406ddc993cc5d277e055b7916178d5b60b1e90c24cd63da96a21db1e67f
+
+For subsequent vendor updates, rerun do_install for each configured machine,
+inspect log.do_install and test the hardware. A changed instruction pattern
+must be reviewed before accepting or modifying a patcher. Do not downgrade a
+patch failure to a warning or substitute a module from another receiver.
+
+Nexus HLG validation on 2026-10-20
+--------------------------------
+Pro 20261020.r0 expands NEXUS_P_TransferCharacteristicsToEotf_isrsafe from
+32 to 104 bytes and adds transfer-value validation and error logging. It still
+misses HLG signalled only by the primary transfer value. The patcher accepts
+this exact additional function layout and keeps the old Pro/Lite layout.
+Combining AND/CMP into ANDS creates space for the HLG comparison without moving
+the logging call, literal pool or relocations. Both function size and complete
+function bytes are checked, including when detecting an already-patched module.
+
+Local validation against the downloaded Pro archive and existing original
+Pro 20260807.r0 / Lite 20260911 archives:
+  - All four patch commands passed in the order used by vendor-driver-fixes.inc.
+  - Old Pro and Lite outputs match all three reference hashes above exactly.
+  - ARM emulation passed 2592 input pairs across both layouts, checking HLG,
+    PQ/HDR10, SDR, invalid values, error logging and stack/register preservation.
+    The external logging call was stubbed; the receiver driver was not loaded.
+  - Check-only mode and repeated patching preserve the input.
+  - Modified/unknown original and patched functions are rejected without writes.
+  - Only the intended function bytes change; original input files stay unchanged.
+  - Python syntax, import review, Ruff and git diff whitespace checks passed.
+This is local patch-chain and instruction validation, not a complete BitBake
+image build or a hardware HDR test.
+
+Pro 20261020.r0 archive SHA256:
+  f7d8bfafe7940c33354b3c1cce879038f5730e0ea3423ef8cc6f6bfc6e292c12
+Original nexus.ko SHA256:
+  0aa67d870bb27dbb2d2399e0bb8a286ee747cc2613ceeba03068bdcbc38fcc58
+Patched nexus.ko SHA256:
+  baa947b9c199497836e85e0765ed1fe8f8a0360c833a15e402e104acbc54d056
+
+Video window validation on 2026-12-05
+-------------------------------------
+In all seven VU+ 4K DVB drivers the table that change_video_windows_setting
+uses to scale /proc/stb/vmpeg/0/dst_* to the display has 1280x720 for Nexus
+format 46 (3840x2160p25); the other 3840x2160 formats and the same entry of
+the second window's table have 3840x2160. Each window update at 2160p25 (also
+at every enigma2 start) shrank the picture to 1280x720 in the top left corner.
+The patcher copies the second window's 3840x2160 into the affected entries of
+the main table, three bytes per driver. vusolo4k lacks the symbol of the split
+function part; it is reached through the tail branch of the named function.
+The Gigablue/Lite dvb.ko does not contain this code.
+
+  - vuuno4k 20250706.r1: reproduced without the patch (one dst_apply at
+    2160p25 gives 1280x720) and checked with the patched driver via HDMI
+    capture: boot at 2160p25, enigma2 restart at 2160p, dst_apply at 2160p25.
+  - The expanded do_install bodies of all seven recipes ran twice against the
+    extracted vendor archives with identical outputs; Ultimo's gamma step
+    still yields the reference hash above before the window step.
+  - The buildhost's BitBake parser resolves vuuno4k to PR 20250706.r1.1 with
+    profile vuplus4k and Ultimo to 20250706.r2.3 with profile ultimo4k.
+  - Already patched files are left alone; the Gigablue dvb.ko is refused.
+  - Python syntax, Ruff and git diff whitespace checks passed.
+The other six drivers were not tested on hardware.
+
+Original / patched dvb-bcm*.ko SHA256:
+  vuduo4k 20250706.r1 dvb-bcm7278.ko:
+    6a20f975df7886259bcb5a16937dd6c91de5d7a1f915408f7696a2f55b300bd5
+    c4bfe6b8ce70b05f7cb974ce1f9ea40e5956cdca47037690f2890c67a13ff282
+  vuduo4kse 20250706.r2 dvb-bcm7444.ko:
+    72724a90a64fbd2cfbe2758407fbec9cae97254cbe6fde716e1ee1a35f20fba8
+    265e3a21f301a665da9befbd74966bf7393ca79a44e240e56735b516abbc85b5
+  vusolo4k 20190424.r1 dvb-bcm7376.ko:
+    4339f1fb3bcc6b14359bb6822582edd4e1be225b5ed2857860726f20a875eef1
+    6b0b5e526cb7fedc949dafea32f1c18d0b5f60bdd81219451385ca9f0f4b86d3
+  vuultimo4k 20250706.r2 dvb-bcm7444.ko (gamma + window):
+    4b0d19550a20871af3adc0c9b7b9c02dcab7e5694f182b2fc0e3f9ddc4d555e9
+    09818cd4067cf3643e1e4cea74f08a6c203730b4d515ce9b7f131ef6fe5a433b
+  vuuno4k 20250706.r1 dvb-bcm7252s.ko:
+    b91384dc65d7986b47b24261594d436549e1b26543ecdc67237e4cba60d08633
+    d7d245ca92c154df648dd3a00935c652d52b82e13e4af0147c8f8799c2f3f9b4
+  vuuno4kse 20250706.r1 dvb-bcm7252sse.ko:
+    d67516fbbbcdacb1221ba811b67f9dec1ffa0c32ee2e12de145d60326fb576f1
+    52d04048f126925e3d4c45c27d83a256694e4ae3ac2f2b1cab72df7be62d7c39
+  vuzero4k 20210407.r1 dvb-bcm72604.ko:
+    a7e1856c9286e3c1d322e2ab9e60817131182692e03af394b206db52f49f8c29
+    f3e1fb68b73472a2b8e6360414ad1cfa37309cdca0544896019bb71a5a2e0827
+
+DD+ / DTS-HD audio for Ultimo 4K and Duo 4K SE on 2026-12-07
+--------------------------------------------------------------
+Both boxes use the same dvb-bcm7444.ko code at different offsets.  The
+20250706.r2 archives already carry the DD+ 4x HDMI connector fix.  The
+order is patch_dvb_bcm7444_gamma.py, patch_dvb_bcm7444_audio.py, then
+patch_dvb_video_window.py.  patch_dvb_bcm7444_audio.py adds:
+
+  - DD+ reconnect: when DD+ is routed to HDMI passthrough, the first picture
+    of the new channel makes the driver redo the normal routing once
+    (bcm7335_hdmi_audio_change, as a zap or an audio track change does).
+    Fixes silent DD+ on encrypted channels and, in most cases, when booting
+    onto a DD+ channel.  HDMI audio is never disconnected.
+  - Audio output timebase: the driver leaves the HDMI and S/PDIF audio
+    outputs on timebase 0, which follows the live stream's PCR, while the
+    decoders' STC runs on the free-running timebase 1.  The 25-30 ppm
+    difference makes DD+ passthrough drop or repeat one 32 ms frame every
+    18 to 21 minutes on live TV and IPTV.  At the start of every audio
+    routing (zap, audio track change, downmix setting) both outputs are put
+    on timebase 1 for DD+ passthrough and on timebase 0 for everything else,
+    as before; PCM (MPEG, downmix) is silent on timebase 1.
+  - DTS-HD passthrough (mode 16 / codec 13) on the 16x HDMI connector when
+    the receiver supports it, DTS core otherwise; plain DTS is unchanged.
+
+The script only accepts known md5 sums of these two drivers and checks the
+result md5 before writing; anything else stops the build.  It refuses a file
+without the HDR fix, so the gamma patcher has to run first.
+
+Hardware tests on the Ultimo 4K with all three patchers, stcbind as usual:
+  IPTV DD+ for 21, 55 (and, without the window fix, 48) minutes without
+  dropouts; before the timebase fix the same IPTV channel dropped out after
+  about 18 minutes with and without the window fix.  Boot onto FTA and
+  encrypted DD+, zaps MPEG/AAC/DD to DD+, DD+ to DD+, encrypted DD+.
+  The DD+-only timebase choice (MPEG/PCM back on timebase 0) is not yet
+  hardware-tested.
+  Known limitation: booting straight onto a DD+ channel is still silent on
+  about one boot in five; zapping away and back restores the sound.
+The Duo 4K SE output has the same code as the Ultimo one at its own offsets
+and has not been tested on hardware yet.
+
+Original / patched dvb-bcm7444.ko (gamma + audio + video window):
+  vuultimo4k 20250706.r2:
+    sha256 4b0d19550a20871af3adc0c9b7b9c02dcab7e5694f182b2fc0e3f9ddc4d555e9
+    sha256 6cb006b83125ac899759d5971a4314ddb9c3f996608c0fd70e557bfca086eb6f
+  vuduo4kse 20250706.r2:
+    sha256 72724a90a64fbd2cfbe2758407fbec9cae97254cbe6fde716e1ee1a35f20fba8
+    sha256 d0208a109ed53c83ab9f337d43736181ebfa12b856b15dd4b208368a378d6134

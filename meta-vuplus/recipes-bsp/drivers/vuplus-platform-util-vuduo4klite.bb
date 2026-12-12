@@ -2,7 +2,7 @@ SUMMARY = "Platform Util drivers for ${MACHINE}"
 SECTION = "base"
 PRIORITY = "required"
 LICENSE = "CLOSED"
-PACKAGE_ARCH := "${MACHINE_ARCH}"
+PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 COMPATIBLE_MACHINE = "^(vuduo4klite)$"
 
@@ -21,6 +21,7 @@ SRC_URI[sha256sum] = "24f34ab13d4c21a87e6191861d13a39264d4fd079e1ab1369d6bb004ec
 SRC_URI = "http://downloads.openpli.org/archive/vuplus/platform-util-${MACHINE}-with-keypatch-${SRCDATE}${PR}.zip"
 
 INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 
 S = "${WORKDIR}/platform"
 
@@ -46,3 +47,6 @@ INITSCRIPT_PARAMS = "start 65 S . stop 90 0 ."
 INITSCRIPT_NAME = "vuplus-platform-util"
 
 INSANE_SKIP:${PN} += "already-stripped"
+
+VENDOR_DRIVER_FIX_PROFILE = "vuduo4klite"
+require recipes-bsp/vendor-driver-fixes/vendor-driver-fixes.inc
