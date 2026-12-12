@@ -29,3 +29,5 @@ FILES:${PN}  = "${bindir}/libreader"
 
 SRC_URI[md5sum] = "9a036c2638709842956a65350769c335"
 SRC_URI[sha256sum] = "29728c136ccc8a170054f0e4ea8b6ce4dfa35f58d0c9970c84e8c1e72aa9a110"
+
+INSANE_SKIP:${PN} = "already-stripped"
