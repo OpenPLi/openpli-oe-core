@@ -6,6 +6,8 @@ PLUGINNAME = "enigma2-plugin-extensions-tmbd"
 
 require dima-plugins.inc
 
+SRC_URI:append = " file://drop-python3-six.patch"
+
 RDEPENDS:${PN} = " \
 	python3-twisted-web \
 	python3-xml \
