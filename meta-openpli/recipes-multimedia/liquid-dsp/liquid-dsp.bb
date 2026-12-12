@@ -16,6 +16,8 @@ SRC_URI = " \
 
 inherit autotools-brokensep
 
+EXTRA_OECONF:append:arm = "${@bb.utils.contains('TUNE_FEATURES', 'neon', '', ' --enable-simdoverride', d)}"
+
 do_install() {
 	mkdir -p ${D}${libdir}
 	mkdir -p ${D}${includedir}/liquid
