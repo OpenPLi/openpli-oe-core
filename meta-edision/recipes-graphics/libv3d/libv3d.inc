@@ -5,7 +5,7 @@ LICENSE = "CLOSED"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 PROVIDES = "virtual/libgles2 virtual/egl"
-RPROVIDES:${PN} = "virtual-libgles2 virtual-egl"
+RPROVIDES:${PN} += "virtual-libgles2 libgles2 virtual-egl libEGL.so.1 libEGL.so libGLESv2.so.2 libGLESv2.so libv3ddriver.so libv3dplatform.so"
 
 SRC_URI = "http://downloads.openpli.org/archive/edision/libv3d-${PV}.tar.xz"
 
@@ -30,6 +30,8 @@ do_install() {
 	oe_soinstall ${S}/lib/${LIBV3DARCH}/libv3ddriver.so.${PV} ${D}${libdir}
 	ln -s libv3ddriver.so.${PV} ${D}${libdir}/libEGL.so
 	ln -s libv3ddriver.so.${PV} ${D}${libdir}/libGLESv2.so
+	ln -s libv3ddriver.so.${PV} ${D}${libdir}/libEGL.so.1
+	ln -s libv3ddriver.so.${PV} ${D}${libdir}/libGLESv2.so.2
 	install -m 0755 -d ${D}/${includedir}
 	install -m 0644 ${S}/include/v3dplatform.h ${D}${includedir}
 	for d in EGL GLES GLES2 GLES3 KHR; do

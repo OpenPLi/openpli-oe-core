@@ -4,10 +4,12 @@ PRIORITY = "required"
 LICENSE = "CLOSED"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
+DEPENDS = "mesa"
+
 PR = "${SRCDATE}"
 
 PROVIDES = "virtual/libgles1 virtual/libgles2 virtual/egl"
-RPROVIDES:${PN} = "virtual-libgles1 virtual-libgles2 virtual-egl libEGL.so libGLESv2.so libmali.so"
+RPROVIDES:${PN} = "virtual-libgles1 virtual-libgles2 libgles2 virtual-egl libEGL.so.1 libEGL.so libGLESv2.so.2 libGLESv2.so libmali.so"
 
 SRC_URI = "http://downloads.openpli.org/archive/octagon/${SOC_FAMILY}-opengl-${SRCDATE}.tar.gz"
 
@@ -41,12 +43,6 @@ do_install() {
     install -m 0644 ${S}/50-mali.rules ${D}${sysconfdir}/udev/rules.d/50-mali.rules
     install -d ${D}${includedir}
     install -m 0644 ${S}/include/hi_dbe.h ${D}${includedir}/
-    for d in EGL GLES GLES2 KHR; do
-        install -d ${D}${includedir}/$d
-        for f in ${S}/include/$d/*.h; do
-           install -m 0644 $f ${D}${includedir}/$d/
-        done
-    done
 }
 
 do_package_qa() {
@@ -56,3 +52,9 @@ FILES:${PN} = "${libdir}/* /etc/udev/rules.d/50-mali.rules"
 FILES:${PN}-dev = "${includedir}/*"
 
 INSANE_SKIP:${PN} += "already-stripped dev-so ldflags"
+
+# The vendor driver replaces Mesa's generic runtime package names for
+# EGL/GLES; WPE WebKit depends on the libgles2 alias.
+RREPLACES:${PN} = "libegl libegl1 libgles1 libglesv1-cm1 libgles2 libglesv2-2 libgbm"
+RPROVIDES:${PN} += "libegl libegl1 libgles1 libglesv1-cm1 libgles2 libglesv2-2 libgbm"
+RCONFLICTS:${PN} = "libegl libegl1 libgles1 libglesv1-cm1 libgles2 libglesv2-2 libgbm"

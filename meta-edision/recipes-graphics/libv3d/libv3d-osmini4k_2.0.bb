@@ -1,6 +1,6 @@
 require libv3d.inc
 
-PR = "r1"
+PR = "r2"
 
 COMPATIBLE_MACHINE = "osmini4k"
 
