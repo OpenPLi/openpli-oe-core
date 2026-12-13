@@ -8,13 +8,13 @@ COMPATIBLE_MACHINE = "^(vuduo4klite)$"
 PROVIDES = "libgles virtual/libgles2 virtual/egl"
 DEPENDS = "libgles-headers patchelf-native"
 
-RPROVIDES:${PN} = "libgles virtual-libgles2 virtual-egl libnexus.so libnxclient.so libnxpl.so libv3ddriver.so libGLESv2.so libEGL.so"
+RPROVIDES:${PN} = "libgles libgles2 virtual-libgles2 virtual-egl libnexus.so libnxclient.so libnxpl.so libv3ddriver.so libGLESv2.so.2 libGLESv2.so libEGL.so.1 libEGL.so"
 
 
 SRCDATE = "20250326.r0"
 
 PV = "${SRCDATE}"
-PR = "r2"
+PR = "r3"
 
 SRC_URI = "http://downloads.openpli.org/archive/vuplus/libgles-${MACHINE}-${SRCDATE}.zip"
 
@@ -38,6 +38,8 @@ do_install:append() {
 	patchelf --set-soname libv3ddriver.so ${D}${libdir}/libv3ddriver.so
 	ln -s libv3ddriver.so ${D}${libdir}/libEGL.so
 	ln -s libv3ddriver.so ${D}${libdir}/libGLESv2.so
+	ln -s libEGL.so ${D}${libdir}/libEGL.so.1
+	ln -s libGLESv2.so ${D}${libdir}/libGLESv2.so.2
 	# vu webkit compatibility
 	#ln -s libnexus.so ${D}${libdir}/libdvb_base.so
 	#ln -s libnxclient.so ${D}${libdir}/libdvb_client.so

@@ -5,6 +5,7 @@ LICENSE = "CLOSED"
 PR = "${SRCDATE}.${SRCDATE_PR}"
 
 PROVIDES = "virtual/libgles2 virtual/egl"
+RPROVIDES:${PN} = "virtual-libgles2 libgles2 virtual-egl libnxpl.so libnexus.so libv3ddriver.so libGLESv2.so.2 libGLESv2.so libEGL.so.1 libEGL.so libnxclient.so"
 
 SRC_URI = "http://downloads.openpli.org/archive/qviart/libgles-arm-${SRCDATE}.tar.gz"
 
@@ -24,6 +25,8 @@ do_install() {
 	install -m 0755 ${S}/libnxclient.so ${D}${libdir}/
 	ln -s libv3ddriver.so ${D}${libdir}/libEGL.so
 	ln -s libv3ddriver.so ${D}${libdir}/libGLESv2.so
+	ln -s libEGL.so ${D}${libdir}/libEGL.so.1
+	ln -s libGLESv2.so ${D}${libdir}/libGLESv2.so.2
 	install -d ${D}/${includedir}
 	for d in EGL GLES GLES2 GLES3 KHR; do
 		install -d ${D}${includedir}/$d
@@ -36,5 +39,4 @@ do_install() {
 FILES:${PN} = "/usr/lib/*"
 FILES:${PN}-dev = "/usr/include/*"
 
-RPROVIDES:${PN} = "virtual-libgles2 virtual-egl libnxpl.so libnexus.so libv3ddriver.so libGLESv2.so libEGL.so libnxclient.so"
 INSANE_SKIP += "already-stripped dev-so 32bit-time ldflags"

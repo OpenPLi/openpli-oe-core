@@ -22,6 +22,8 @@ SRC_URI = "http://downloads.openpli.org/archive/hisilicon/linux-${KERNEL_RELEASE
 	file://fix-build-with-binutils-2.41.patch \
 "
 
+S = "${UNPACKDIR}/linux-${PV}"
+
 export OS = "Linux"
 KERNEL_OBJECT_SUFFIX = "ko"
 KERNEL_IMAGEDEST = "tmp"
