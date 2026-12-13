@@ -23,7 +23,6 @@ SRC_URI += "http://downloads.openpli.org/archive/zgemma/linux-${PV}-${ARCH}.tar.
 	file://make-yyloc-declaration-extern-4.10.12.patch \
 	file://fix-build-with-binutils-2.41-kernel41012.patch \
 	file://noforce_correct_pointer_usage.patch \
-	file://port-to-c23.patch \
 	"
 
 SRC_URI:append:mipsel = " \
@@ -31,6 +30,7 @@ SRC_URI:append:mipsel = " \
 	file://0002-nand-ecc-strength-and-bitflip.patch \
 	file://sdio-pinmux.patch \
 	file://fix-never-be-null_outside-array-bounds-gcc-12.patch \
+	file://port-to-c23.patch \
 	"
 
 SRC_URI:append:arm = " \
