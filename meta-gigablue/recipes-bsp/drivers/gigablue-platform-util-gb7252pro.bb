@@ -2,6 +2,9 @@ require gigablue-platform-util-pro.inc
 
 SRCDATE = "20250326.r0"
 
+VENDOR_DRIVER_FIX_PROFILE = "gigablue"
+require recipes-bsp/vendor-driver-fixes/vendor-driver-fixes.inc
+
 KV = "4.1.20"
 
 SRC_URI[md5sum] = "a7b55f654342edc1ff00482afeaac788"
