@@ -16,3 +16,15 @@
 [submodule "meta-clang"]
 	path = meta-clang
 	url = https://github.com/kraj/meta-clang
+[submodule "meta-kodi"]
+	path = meta-kodi
+	url = https://github.com/koenkooi/meta-kodi.git
+	branch = wrynose
+[submodule "meta-webkit"]
+	path = meta-webkit
+	url = https://github.com/Igalia/meta-webkit.git
+	branch = wrynose-latest
+[submodule "meta-java"]
+	path = meta-java
+	url = https://github.com/meta-java/meta-java.git
+	branch = wrynose-next
