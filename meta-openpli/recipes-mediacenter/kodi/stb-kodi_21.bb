@@ -289,8 +289,8 @@ RRECOMMENDS:${PN}:append = " libcec \
                              tzdata-europe \
                              tzdata-pacific \
                              xkeyboard-config \
-                             kodi-addon-inputstream-adaptive-omega \
-                             kodi-addon-inputstream-rtmp-omega \
+                             stb-kodi-addon-inputstream-adaptive \
+                             stb-kodi-addon-inputstream-rtmp \
                              alsa-plugins \
                            "
 
