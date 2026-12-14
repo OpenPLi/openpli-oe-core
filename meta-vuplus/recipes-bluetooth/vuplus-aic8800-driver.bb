@@ -12,7 +12,7 @@ KV = "${KERNEL_VERSION}"
 
 PV = "5.0+git"
 PKGV = "5.0+git${GITPKGV}"
-PR = "r1"
+PR = "r2"
 
 SRC_URI = "git://github.com/oe-alliance-drivers/aic8800.git;protocol=https;branch=master"
 SRCREV = "${AUTOREV}"
@@ -26,7 +26,7 @@ INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 EXTRA_OEMAKE = "CONFIG_PLATFORM_UBUNTU=y"
 # WPA3-SAE: the driver gates external auth on kernel 4.17, and our kernels carry
 # the cfg80211 backport instead.
-export KCFLAGS += " -std=gnu17 -fgnu89-inline -Wno-error"
+export KCFLAGS += " -std=gnu17 -fgnu89-inline -Wno-error -fno-PIC"
 
 do_compile() {
     oe_runmake -C ${STAGING_KERNEL_BUILDDIR} M=${S}/aic8800 modules
