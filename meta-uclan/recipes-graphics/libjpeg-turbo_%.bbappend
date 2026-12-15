@@ -2,6 +2,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
+LEAD_SONAME:ustym4ks2ottx = "libjpeg.so.62"
 SRC_URI:append:ustym4ks2ottx = " \
 	file://libjpeg.so.8.2.2 \
 "
