@@ -1,0 +1,151 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Andy <github@zgemma.org>
+Subject: [PATCH] Return to Enigma2 when Kodi power is pressed
+
+On STB builds launched by KodiExt, make remote power controls and Estuary's
+power buttons exit Kodi. KodiExt then restores Enigma2. Keep the shutdown
+menu to Exit Kodi so Kodi does not power off or reboot the receiver itself.
+
+Upstream-Status: Inappropriate [OpenPLi Enigma2 integration]
+
+---
+diff --git a/addons/skin.estuary/xml/DialogButtonMenu.xml b/addons/skin.estuary/xml/DialogButtonMenu.xml
+index a028333..85b5c96 100644
+--- a/addons/skin.estuary/xml/DialogButtonMenu.xml
++++ b/addons/skin.estuary/xml/DialogButtonMenu.xml
+@@ -20,62 +20,6 @@
+ 					<item>
+ 						<label>$LOCALIZE[13012]</label>
+ 						<onclick>Quit()</onclick>
+-						<visible>System.ShowExitButton</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[13016]</label>
+-						<onclick>Powerdown()</onclick>
+-						<visible>System.CanPowerDown</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[20150]</label>
+-						<onclick>AlarmClock(shutdowntimer,Shutdown())</onclick>
+-						<visible>!System.HasAlarm(shutdowntimer)</visible>
+-						<visible>System.CanPowerDown | System.CanSuspend | System.CanHibernate</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[20151] $INFO[System.AlarmPos,(,)]</label>
+-						<onclick>CancelAlarm(shutdowntimer)</onclick>
+-						<visible>System.HasAlarm(shutdowntimer)</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[13011]</label>
+-						<onclick>Dialog.Close(shutdownmenu)</onclick>
+-						<onclick>Suspend()</onclick>
+-						<visible>System.CanSuspend</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[13010]</label>
+-						<onclick>Dialog.Close(shutdownmenu)</onclick>
+-						<onclick>Hibernate()</onclick>
+-						<visible>System.CanHibernate</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[13013]</label>
+-						<onclick>Reset()</onclick>
+-						<visible>System.CanReboot</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[20126] $INFO[system.profilename]</label>
+-						<onclick>dialog.close(all,true)</onclick>
+-						<onclick>System.LogOff</onclick>
+-						<visible>System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)</visible>
+-						<visible>System.Loggedon</visible>
+-					</item>
+-					<item>
+-						<label>$VAR[MasterModeLabel]</label>
+-						<onclick>mastermode</onclick>
+-						<visible>System.HasLocks</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[13017]</label>
+-						<onclick>InhibitIdleShutdown(true)</onclick>
+-						<visible>System.HasShutdown +!System.IdleShutdownInhibited</visible>
+-					</item>
+-					<item>
+-						<label>$LOCALIZE[13018]</label>
+-						<onclick>InhibitIdleShutdown(false)</onclick>
+-						<visible>System.HasShutdown + System.IdleShutdownInhibited</visible>
+ 					</item>
+ 				</content>
+ 			</control>
+diff --git a/addons/skin.estuary/xml/Home.xml b/addons/skin.estuary/xml/Home.xml
+index 25da58c..ffd0ef3 100644
+--- a/addons/skin.estuary/xml/Home.xml
++++ b/addons/skin.estuary/xml/Home.xml
+@@ -1103,9 +1103,9 @@
+ 					<align>justify</align>
+ 					<include content="IconButton">
+ 						<param name="control_id" value="804" />
+-						<param name="onclick" value="ActivateWindow(shutdownmenu)" />
++						<param name="onclick" value="Quit()" />
+ 						<param name="icon" value="icons/power.png" />
+-						<param name="label" value="$LOCALIZE[33060]" />
++						<param name="label" value="$LOCALIZE[13012]" />
+ 					</include>
+ 					<include content="IconButton">
+ 						<param name="control_id" value="802" />
+diff --git a/addons/skin.estuary/xml/Includes.xml b/addons/skin.estuary/xml/Includes.xml
+index d71d535..c1970a6 100644
+--- a/addons/skin.estuary/xml/Includes.xml
++++ b/addons/skin.estuary/xml/Includes.xml
+@@ -1512,9 +1512,9 @@
+ 			</include>
+ 			<include content="IconButton">
+ 				<param name="control_id" value="" />
+-				<param name="onclick" value="ActivateWindow(shutdownmenu)" />
++				<param name="onclick" value="Quit()" />
+ 				<param name="icon" value="icons/power.png" />
+-				<param name="label" value="$LOCALIZE[33060]" />
++				<param name="label" value="$LOCALIZE[13012]" />
+ 				<param name="visible" value="!Window.IsMedia" />
+ 			</include>
+ 			<control type="group">
+diff --git a/addons/skin.estuary/xml/LoginScreen.xml b/addons/skin.estuary/xml/LoginScreen.xml
+index facdeaa..fcabf4e 100644
+--- a/addons/skin.estuary/xml/LoginScreen.xml
++++ b/addons/skin.estuary/xml/LoginScreen.xml
+@@ -115,7 +115,7 @@
+ 				<label>$LOCALIZE[31072]</label>
+ 				<font>font12</font>
+ 				<align>center</align>
+-				<onclick>ActivateWindow(ShutdownMenu)</onclick>
++				<onclick>Quit()</onclick>
+ 				<onleft>52</onleft>
+ 				<onright>52</onright>
+ 				<onup>52</onup>
+diff --git a/system/keymaps/keyboard.xml b/system/keymaps/keyboard.xml
+index 8c901f0..d26ba72 100644
+--- a/system/keymaps/keyboard.xml
++++ b/system/keymaps/keyboard.xml
+@@ -102,8 +102,8 @@
+       <backslash>ToggleFullScreen</backslash>
+       <home>FirstPage</home>
+       <end>LastPage</end>
+-      <power>ActivateWindow(ShutdownMenu)</power>
+-      <sleep>ActivateWindow(ShutdownMenu)</sleep>
++      <power>Quit()</power>
++      <sleep>Quit()</sleep>
+       <!-- PVR windows -->
+       <e>ActivateWindow(TVGuide)</e>
+       <epg>ActivateWindow(TVGuide)</epg>
+diff --git a/system/keymaps/remote.xml b/system/keymaps/remote.xml
+index be87e08..ee3230b 100644
+--- a/system/keymaps/remote.xml
++++ b/system/keymaps/remote.xml
+@@ -50,7 +50,7 @@
+       <volumeplus>VolumeUp</volumeplus>
+       <volumeminus>VolumeDown</volumeminus>
+       <mute>Mute</mute>
+-      <power>ShutDown()</power>
++      <power>Quit()</power>
+       <myvideo>ActivateWindow(Videos)</myvideo>
+       <mymusic>ActivateWindow(Music)</mymusic>
+       <mypictures>ActivateWindow(Pictures)</mypictures>

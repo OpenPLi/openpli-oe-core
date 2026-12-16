@@ -4,11 +4,15 @@ KERNEL_MODULE_AUTOLOAD += "xfs"
 # We know about rtc
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
-MACHINEOVERRIDES =. "kernel-4.4:"
+KODI_HWCODEC_BACKEND = "hisi-dvb"
+MACHINEOVERRIDES =. "${KODI_HWCODEC_BACKEND}:"
+PREFERRED_PROVIDER_virtual/kodibackend = "libstbplayer-${KODI_HWCODEC_BACKEND}"
+
 GPU_BACKEND = "hi-mali"
 MACHINEOVERRIDES =. "${GPU_BACKEND}:"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
 
+MACHINEOVERRIDES =. "kernel-4.4:"
 PREFERRED_VERSION_linux-hd = "4.4.176"
 
 #Provider

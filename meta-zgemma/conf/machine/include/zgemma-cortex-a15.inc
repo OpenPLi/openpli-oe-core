@@ -3,6 +3,10 @@ KERNEL_MODULE_AUTOLOAD += "xfs"
 # We know about rtc
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
+KODI_HWCODEC_BACKEND = "bcm-dvb"
+MACHINEOVERRIDES =. "${KODI_HWCODEC_BACKEND}:"
+PREFERRED_PROVIDER_virtual/kodibackend = "libstbplayer-bcm-dvb"
+
 GPU_BACKEND = "v3d-nxpl"
 MACHINEOVERRIDES =. "${GPU_BACKEND}:"
 PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
@@ -20,7 +24,7 @@ PREFERRED_PROVIDER_virtual/libgl ?= "mesa"
 PREFERRED_PROVIDER_virtual/mesa ?= "mesa"
 PREFERRED_PROVIDER_virtual/blindscan-dvbc ?= "zgemma-dvb-modules-${MACHINE}"
 PREFERRED_PROVIDER_virtual/blindscan-dvbs ?= "zgemma-dvb-modules-${MACHINE}"
-PREFERRED_PROVIDER_virtual/kodi ?= "stb-kodi-${MACHINE}"
+PREFERRED_PROVIDER_virtual/kodi ?= "kodi-runtime"
 
 require conf/machine/include/arm/armv7a/tune-cortexa15.inc
 require conf/machine/include/zgemma-essential.inc

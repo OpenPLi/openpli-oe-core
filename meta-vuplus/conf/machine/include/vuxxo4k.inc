@@ -47,7 +47,7 @@ PREFERRED_PROVIDER_virtual/blindscan-dvbs = "vuplus-blindscan-utils-${MACHINE}"
 
 PREFERRED_PROVIDER_virtual/egl = "libgles-${MACHINE}"
 PREFERRED_PROVIDER_virtual/libgles2 = "libgles-${MACHINE}"
-PREFERRED_PROVIDER_virtual/kodi = "stb-kodi-${MACHINE}"
+PREFERRED_PROVIDER_virtual/kodi = "kodi-runtime"
 
 IMAGE_FSTYPES ?= "tar.bz2"
 
