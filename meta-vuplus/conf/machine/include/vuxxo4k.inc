@@ -1,6 +1,10 @@
 # We know about rtc
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
+GPU_BACKEND = "v3d-nexus"
+MACHINEOVERRIDES =. "${GPU_BACKEND}:"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
+
 MACHINE_ESSENTIAL_EXTRA_RDEPENDS = " \
 	${@bb.utils.contains("MACHINE_FEATURES", "dvbproxy", "vuplus-dvb-proxy-${MACHINE} libgles-${MACHINE} vuplus-platform-util-${MACHINE}", "vuplus-dvb-modules-${MACHINE}", d)} \
 	gstreamer1.0-libav \

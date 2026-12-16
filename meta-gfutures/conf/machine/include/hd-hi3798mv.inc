@@ -5,7 +5,9 @@ KERNEL_MODULE_AUTOLOAD += "xfs"
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
 MACHINEOVERRIDES =. "kernel-4.4:"
-MACHINEOVERRIDES =. "hi-mali:"
+GPU_BACKEND = "hi-mali"
+MACHINEOVERRIDES =. "${GPU_BACKEND}:"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
 
 PREFERRED_VERSION_linux-hd = "4.4.176"
 

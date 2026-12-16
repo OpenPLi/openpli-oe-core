@@ -1,5 +1,7 @@
 MACHINEOVERRIDES =. "kernel-4.10:"
-MACHINEOVERRIDES =. "bcm-v3d:"
+GPU_BACKEND = "v3d-nxpl"
+MACHINEOVERRIDES =. "${GPU_BACKEND}:"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
 
 PREFERRED_VERSION_linux-hd = "4.10.12"
 

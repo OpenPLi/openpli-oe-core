@@ -3,8 +3,10 @@ KERNEL_MODULE_AUTOLOAD += "xfs"
 # We know about rtc
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
+GPU_BACKEND = "v3d-nxpl"
+MACHINEOVERRIDES =. "${GPU_BACKEND}:"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
 MACHINEOVERRIDES =. "kernel-4.10:"
-MACHINEOVERRIDES =. "bcm-v3d:"
 
 PREFERRED_VERSION_linux-zgemma = "4.10.12"
 
