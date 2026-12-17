@@ -14,7 +14,9 @@ PR = "r11"
 
 DEPENDS = "libdvbsi++"
 
-SRC_URI = "git://github.com/pli3/xsarius-opera-dumpait.git;protocol=https;branch=master;"
+SRC_URI = "git://github.com/pli3/xsarius-opera-dumpait.git;protocol=https;branch=master \
+           file://scanner-add-file-mode.patch \
+"
 
 DESTDIR = "enigma2/python/Plugins/Extensions/HbbTV"
 
