@@ -9,12 +9,10 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=db95b6e40dc7d26d8308b6b7375637b6"
 
 SRC_URI = "git://github.com/Belfagor2005/BackupSuite.git;protocol=https;branch=main"
 
-PACKAGE_ARCH = "all"
-
 PV = "git"
 PKGV = "${GITPKGVTAG}"
 
-inherit gittag gettext python3-compileall
+inherit allarch gittag gettext python3-compileall
 
 RDEPENDS:${PN} = " \
     bzip2 \
