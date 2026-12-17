@@ -11,6 +11,8 @@ SRC_URI = "git://github.com/Belfagor2005/BackupSuite.git;protocol=https;branch=m
 
 S = "${WORKDIR}/git"
 
+PACKAGE_ARCH = "all"
+
 PV = "git"
 PKGV = "${GITPKGVTAG}"
 
