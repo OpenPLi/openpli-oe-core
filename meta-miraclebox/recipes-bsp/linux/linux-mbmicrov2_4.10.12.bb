@@ -31,6 +31,7 @@ SRC_URI += "http://downloads.openpli.org/archive/miraclebox/ceryon-linux-${PV}-$
     file://v3-3-4-media-dvbsky-MyGica-T230C-support.patch \
     file://v3-3-5-media-dvbsky-MyGica-T230C-support.patch \
     file://fix-build-with-binutils-2.41.patch \
+    file://port-to-c23.patch \
     "
 
 SRC_URI:append:arm = " \
