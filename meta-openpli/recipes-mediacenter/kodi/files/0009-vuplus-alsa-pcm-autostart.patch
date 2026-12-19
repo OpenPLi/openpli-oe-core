@@ -1,0 +1,66 @@
+Subject: [PATCH] Fix VuPlus ALSA PCM startup
+
+Upstream-Status: Inappropriate [receiver-specific workaround]
+
+diff --git a/xbmc/cores/AudioEngine/Sinks/AESinkALSA.cpp b/xbmc/cores/AudioEngine/Sinks/AESinkALSA.cpp
+--- a/xbmc/cores/AudioEngine/Sinks/AESinkALSA.cpp
++++ b/xbmc/cores/AudioEngine/Sinks/AESinkALSA.cpp
+@@ -539,7 +539,19 @@
+   /* get the sound config */
+   std::unique_ptr<snd_config_t, SndConfigDeleter> config = SndConfigCopy(snd_config);
+ 
+-  if (!OpenPCMDevice(device, AESParams, inconfig.channels, &m_pcm, config.get()))
++  bool openedVuPlusPcm = false;
++#if defined(KODI_VUPLUS_ALSA_PCM)
++  // Prefer the receiver's PCM alias for decoded audio when Kodi uses its default
++  // or an existing VuPlus card setting. Keep other selected devices available.
++  const bool useVuPlusPcm =
++      !m_passthrough &&
++      (device == "Default" || device == "default" || device == "@" ||
++       device == "@:CARD=VuPlus" || device == "sysdefault:CARD=VuPlus");
++  openedVuPlusPcm = useVuPlusPcm && TryDevice("kodivuplus16", &m_pcm, config.get());
++#endif
++
++  if (!openedVuPlusPcm &&
++      !OpenPCMDevice(device, AESParams, inconfig.channels, &m_pcm, config.get()))
+   {
+     CLog::Log(LOGERROR, "CAESinkALSA::Initialize - failed to initialize device \"{}\"", device);
+     return false;
+@@ -844,10 +856,24 @@
+   memset(sw_params, 0, snd_pcm_sw_params_sizeof());
+ 
+   snd_pcm_sw_params_current              (m_pcm, sw_params);
+-  snd_pcm_sw_params_set_start_threshold  (m_pcm, sw_params, INT_MAX);
+   snd_pcm_sw_params_set_silence_threshold(m_pcm, sw_params, 0);
+-  snd_pcm_sw_params_get_boundary         (sw_params, &boundary);
+-  snd_pcm_sw_params_set_silence_size     (m_pcm, sw_params, boundary);
++  if (!m_passthrough && m_device == "kodivuplus16")
++  {
++    // The VuPlus driver underruns when started explicitly after the first write.
++    // Let ALSA start automatically once the hardware buffer has been filled.
++    if (snd_pcm_sw_params_set_start_threshold(m_pcm, sw_params, m_bufferSize) < 0 ||
++        snd_pcm_sw_params_set_silence_size(m_pcm, sw_params, 0) < 0)
++    {
++      CLog::Log(LOGERROR, "CAESinkALSA::InitializeSW - Failed to configure VuPlus PCM start");
++      return false;
++    }
++  }
++  else
++  {
++    snd_pcm_sw_params_set_start_threshold(m_pcm, sw_params, INT_MAX);
++    snd_pcm_sw_params_get_boundary(sw_params, &boundary);
++    snd_pcm_sw_params_set_silence_size(m_pcm, sw_params, boundary);
++  }
+   snd_pcm_sw_params_set_avail_min        (m_pcm, sw_params, inconfig.periodSize);
+ 
+   if (snd_pcm_sw_params(m_pcm, sw_params) < 0)
+@@ -938,7 +964,8 @@
+       }
+     }
+ 
+-    if ( ret > 0 && snd_pcm_state(m_pcm) == SND_PCM_STATE_PREPARED)
++    if (ret > 0 && (m_passthrough || m_device != "kodivuplus16") &&
++        snd_pcm_state(m_pcm) == SND_PCM_STATE_PREPARED)
+       snd_pcm_start(m_pcm);
+ 
+     if (ret <= 0)

@@ -1,0 +1,44 @@
+From: Andy <github@zgemma.org>
+Subject: [PATCH] Kodi: preload Hisi vendor runtime before backend loading
+
+The HiSilicon backend resolves SDK symbols from libhi_common and libhi_msp.
+Load those libraries globally before dlopen loads the backend module.
+
+diff --git a/xbmc/cores/VideoPlayer/DVDCodecs/Video/STBVideoSession.cpp b/xbmc/cores/VideoPlayer/DVDCodecs/Video/STBVideoSession.cpp
+--- a/xbmc/cores/VideoPlayer/DVDCodecs/Video/STBVideoSession.cpp
++++ b/xbmc/cores/VideoPlayer/DVDCodecs/Video/STBVideoSession.cpp
+@@ -7,6 +7,7 @@
+ 
+ #include "utils/log.h"
+ 
++#include <dlfcn.h>
+ #include <chrono>
+ #include <utility>
+ 
+@@ -22,6 +23,26 @@
+   enum stbp_result result;
+ 
+   std::unique_lock lock(m_mutex);
++  if (backendName == "hisi-dvb")
++  {
++    static void* const hiCommon = [] {
++      void* library = dlopen("/usr/lib/libhi_common.so", RTLD_LAZY | RTLD_GLOBAL);
++      return library != nullptr
++                 ? library
++                 : dlopen("/usr/lib/hisilicon/libhi_common.so", RTLD_LAZY | RTLD_GLOBAL);
++    }();
++    static void* const hiMsp = [] {
++      void* library = dlopen("/usr/lib/libhi_msp.so", RTLD_LAZY | RTLD_GLOBAL);
++      return library != nullptr
++                 ? library
++                 : dlopen("/usr/lib/hisilicon/libhi_msp.so", RTLD_LAZY | RTLD_GLOBAL);
++    }();
++    if (hiCommon == nullptr || hiMsp == nullptr)
++    {
++      error = "could not preload the HiSilicon common and media libraries";
++      return false;
++    }
++  }
+   if (m_loaded != nullptr)
+   {
+     error = "backend already loaded";

@@ -1,0 +1,20 @@
+Subject: [PATCH] VideoPlayer: keep the GLES video quad inside the Mali clip volume
+
+On the HiSilicon Mali-450 fbdev driver, fullscreen FFmpeg video is black
+when its YUV quad lies on the near clip plane. On the H8SE, moving the
+quad inside the clip volume restores visible software-decoded video.
+
+Upstream-Status: Inappropriate [legacy Mali fbdev workaround]
+
+--- a/system/shaders/GLES/2.0/gles_yuv2rgb.vert
++++ b/system/shaders/GLES/2.0/gles_yuv2rgb.vert
+@@ -34,7 +34,8 @@
+ {
+   mat4 mvp = m_proj * m_model;
+   gl_Position = mvp * m_attrpos;
+-  gl_Position.z = -1. * gl_Position.w;
++  // Keep the video quad inside the clip volume on legacy Mali fbdev.
++  gl_Position.z = 0.0;
+   m_cordY = m_attrcordY;
+   m_cordU = m_attrcordU;
+   m_cordV = m_attrcordV;

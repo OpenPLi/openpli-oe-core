@@ -1,6 +1,10 @@
 # We know about rtc
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
+GPU_BACKEND = "v3d-nexus"
+MACHINEOVERRIDES =. "${GPU_BACKEND}:"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
+
 MACHINE_ESSENTIAL_EXTRA_RDEPENDS = " \
 	${@bb.utils.contains("MACHINE_FEATURES", "dvbproxy", "vuplus-dvb-proxy-${MACHINE} libgles-${MACHINE} vuplus-platform-util-${MACHINE}", "vuplus-dvb-modules-${MACHINE}", d)} \
 	gstreamer1.0-libav \
@@ -43,7 +47,7 @@ PREFERRED_PROVIDER_virtual/blindscan-dvbs = "vuplus-blindscan-utils-${MACHINE}"
 
 PREFERRED_PROVIDER_virtual/egl = "libgles-${MACHINE}"
 PREFERRED_PROVIDER_virtual/libgles2 = "libgles-${MACHINE}"
-PREFERRED_PROVIDER_virtual/kodi = "stb-kodi-${MACHINE}"
+PREFERRED_PROVIDER_virtual/kodi = "kodi-runtime"
 
 IMAGE_FSTYPES ?= "tar.bz2"
 

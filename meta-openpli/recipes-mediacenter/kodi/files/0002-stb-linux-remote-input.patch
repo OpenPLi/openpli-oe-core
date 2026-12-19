@@ -1,0 +1,87 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] Use Linux input handlers for remote control
+
+---
+diff --git a/xbmc/platform/linux/input/CMakeLists.txt b/xbmc/platform/linux/input/CMakeLists.txt
+--- a/xbmc/platform/linux/input/CMakeLists.txt
++++ b/xbmc/platform/linux/input/CMakeLists.txt
+@@ -6,7 +6,7 @@
+   list(APPEND HEADERS LIRC.h)
+ endif()
+ 
+-if("gbm" IN_LIST CORE_PLATFORM_NAME_LC)
++if("gbm" IN_LIST CORE_PLATFORM_NAME_LC OR WITH_PLATFORM STREQUAL "stb-universal")
+   if(TARGET ${APP_NAME_LC}::LibInput)
+     list(APPEND SOURCES LibInputHandler.cpp
+                         LibInputKeyboard.cpp
+diff --git a/xbmc/windowing/linux/WinSystemEGL.cpp b/xbmc/windowing/linux/WinSystemEGL.cpp
+--- a/xbmc/windowing/linux/WinSystemEGL.cpp
++++ b/xbmc/windowing/linux/WinSystemEGL.cpp
+@@ -18,6 +18,8 @@
+ #include "cores/VideoPlayer/VideoRenderers/RenderFactory.h"
+ #include "cores/VideoPlayer/VideoRenderers/LinuxRendererGLES.h"
+ #include "rendering/gles/ScreenshotSurfaceGLES.h"
++#include "platform/linux/OptionalsReg.h"
++#include "platform/linux/input/LibInputHandler.h"
+ #include "platform/linux/powermanagement/LinuxPowerSyscall.h"
+ #include "rendering/gles/RenderSystemGLES.h"
+ #include "settings/DisplaySettings.h"
+@@ -68,8 +70,11 @@
+ 
+ #if defined(KODI_RUNTIME_EGL_BACKEND)
+ CWinSystemLinuxEGLContext::CWinSystemLinuxEGLContext()
++  : m_libinput{std::make_unique<CLibInputHandler>()}
+ {
+   CLinuxPowerSyscall::Register();
++  m_lirc.reset(OPTIONALS::LircRegister());
++  m_libinput->Start();
+ }
+ 
+ void CWinSystemLinuxEGLContext::Register()
+@@ -119,6 +124,8 @@
+   DestroyWindow();
+   m_eglContext.Destroy();
+   m_backend.Destroy();
++  m_libinput.reset();
++  m_lirc.reset();
+   return CWinSystemBase::DestroyWindowSystem();
+ }
+ 
+diff --git a/xbmc/windowing/linux/WinSystemEGL.h b/xbmc/windowing/linux/WinSystemEGL.h
+--- a/xbmc/windowing/linux/WinSystemEGL.h
++++ b/xbmc/windowing/linux/WinSystemEGL.h
+@@ -11,6 +11,8 @@
+ #include "utils/EGLUtils.h"
+ #include "windowing/WinSystem.h"
+ #if defined(KODI_RUNTIME_EGL_BACKEND)
++#include "platform/linux/OptionalsReg.h"
++#include "platform/linux/input/LibInputHandler.h"
+ #include "rendering/gles/RenderSystemGLES.h"
+ #include "threads/CriticalSection.h"
+ #include "threads/SystemClock.h"
+@@ -85,6 +87,8 @@
+   XbmcThreads::EndTime<> m_displayResetTimer;
+   CCriticalSection m_resourceSection;
+   std::vector<IDispResource*> m_resources;
++  std::unique_ptr<OPTIONALS::CLircContainer, OPTIONALS::delete_CLircContainer> m_lirc;
++  std::unique_ptr<CLibInputHandler> m_libinput;
+ };
+ #endif
+ 
+diff --git a/xbmc/platform/linux/input/LibInputKeyboard.cpp b/xbmc/platform/linux/input/LibInputKeyboard.cpp
+--- a/xbmc/platform/linux/input/LibInputKeyboard.cpp
++++ b/xbmc/platform/linux/input/LibInputKeyboard.cpp
+@@ -353,7 +353,12 @@
+ 
+   const uint32_t evkey = libinput_event_keyboard_get_key(e);
+   const uint32_t xkbkey = evkey + 8;
+-  const xkb_keysym_t keysym = xkb_state_key_get_one_sym(m_state.get(), xkbkey);
++  const bool isSelectKey = evkey == KEY_OK || evkey == KEY_SELECT;
++  const bool isBackKey = evkey == KEY_EXIT || evkey == KEY_BACK;
++  const xkb_keysym_t keysym =
++      isSelectKey ? XKB_KEY_Return
++                  : isBackKey ? XKB_KEY_Escape
++                              : xkb_state_key_get_one_sym(m_state.get(), xkbkey);
+ 
+   char keyname[64];
+   if (xkb_keysym_get_name(keysym, keyname, sizeof(keyname)) < 0)
