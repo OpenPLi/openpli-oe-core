@@ -21,7 +21,7 @@ FILES:${PN}:append = "${sysconfdir}/Wireless"
 
 S = "${UNPACKDIR}/MT7601U"
 
-EXTRA_OEMAKE = 'LINUX_SRC=${STAGING_KERNEL_DIR} KDIR=${STAGING_KERNEL_DIR} CFLAGS="${CFLAGS}" KCFLAGS="-Wno-error=incompatible-pointer-types"'
+EXTRA_OEMAKE = 'LINUX_SRC=${STAGING_KERNEL_DIR} KDIR=${STAGING_KERNEL_DIR} CFLAGS="${CFLAGS}" KCFLAGS="-Wno-error=incompatible-pointer-types -Wno-error=return-mismatch"'
 
 do_install() {
     install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/net/wireless
