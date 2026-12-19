@@ -1,0 +1,8 @@
+<advancedsettings version="1.0">
+  <audiooutput>
+    <audiodevice>ALSA:kodibcm16|bcm</audiodevice>
+    <config>1</config>
+    <samplerate>48000</samplerate>
+    <lowlatency>false</lowlatency>
+  </audiooutput>
+</advancedsettings>

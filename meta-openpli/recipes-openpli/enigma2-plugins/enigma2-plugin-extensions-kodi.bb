@@ -9,12 +9,16 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 RRECOMMENDS:${PN} = "enigma2-plugin-extensions-subssupport"
 
-RDEPENDS:${PN} = "virtual-kodi kodi-addons-meta kodi-addon-inputstream-adaptive-omega nspr nss"
+RDEPENDS:${PN} = "virtual-kodi kodi-addons-meta nspr nss python3-six python3-twisted-web"
 
 SRC_URI = "git://github.com/OpenPLi/kodiext.git;protocol=https;branch=main \
 	file://advancedsettings.xml \
 	file://advancedsettings-empty.xml \
+	file://advancedsettings-bcm-dvb.xml \
 "
+
+KODI_ADVANCEDSETTINGS ?= "advancedsettings-empty.xml"
+KODI_ADVANCEDSETTINGS:v3d-nxpl = "advancedsettings-bcm-dvb.xml"
 
 PV = "20+git"
 PKGV = "20+git${GITPKGV}"
@@ -27,9 +31,5 @@ FILES:${PN} = " \
 
 do_install:append() {
 	install -d ${D}${datadir}/kodi/system
-	if ${@bb.utils.contains('MACHINE_FEATURES', 'hisil', 'false', 'true', d)}; then
-		install -m 0755 ${UNPACKDIR}/advancedsettings.xml ${D}${datadir}/kodi/system
-	else
-		install -m 0755 ${UNPACKDIR}/advancedsettings-empty.xml ${D}${datadir}/kodi/system/advancedsettings.xml
-	fi
+	install -m 0644 ${UNPACKDIR}/${KODI_ADVANCEDSETTINGS} ${D}${datadir}/kodi/system/advancedsettings.xml
 }
