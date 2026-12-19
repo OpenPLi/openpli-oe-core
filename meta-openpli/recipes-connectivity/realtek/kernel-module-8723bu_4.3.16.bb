@@ -19,7 +19,7 @@ SRC_URI = " \
 
 MACHINE_KERNEL_PR:append = ".0"
 
-EXTRA_OEMAKE = "KSRC=${STAGING_KERNEL_DIR}"
+EXTRA_OEMAKE = "KSRC=${STAGING_KERNEL_DIR} KCFLAGS="-Wno-error=incompatible-pointer-types""
 
 do_install() {
 	install -d ${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/kernel/drivers/net/wireless
