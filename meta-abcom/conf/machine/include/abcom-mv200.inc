@@ -4,9 +4,15 @@ KERNEL_MODULE_AUTOLOAD += "xfs"
 # We know about rtc
 MACHINE_FEATURES_OPTED_OUT = "rtc"
 
-MACHINEOVERRIDES =. "kernel-4.4:"
-MACHINEOVERRIDES =. "hi-mali:"
+KODI_HWCODEC_BACKEND = "hisi-dvb"
+MACHINEOVERRIDES =. "${KODI_HWCODEC_BACKEND}:"
+PREFERRED_PROVIDER_virtual/kodibackend = "libstbplayer-${KODI_HWCODEC_BACKEND}"
 
+GPU_BACKEND = "hi-mali"
+MACHINEOVERRIDES =. "${GPU_BACKEND}:"
+PREFERRED_PROVIDER_virtual/wpebackend = "wpebackend-${GPU_BACKEND}"
+
+MACHINEOVERRIDES =. "kernel-4.4:"
 PREFERRED_VERSION_linux-abcom = "4.4.176"
 
 #Provider
@@ -21,7 +27,7 @@ PREFERRED_PROVIDER_virtual/blindscan-dvbs ?= "abcom-dvb-modules-${MACHINE}"
 PREFERRED_PROVIDER_virtual/blindscan-dvbc ?= "abcom-dvb-modules-${MACHINE}"
 PREFERRED_PROVIDER_virtual/gstreamer1.0-dvbmediasink ?= "gstreamer1.0-plugin-dvbmediasink"
 PREFERRED_PROVIDER_virtual/enigma2-mediaservice ?= "enigma2-plugin-systemplugins-servicehisilicon"
-PREFERRED_PROVIDER_virtual/kodi ?= "stb-kodi-${MACHINE}"
+PREFERRED_PROVIDER_virtual/kodi ?= "kodi-runtime"
 
 require conf/machine/include/arm/armv7a/tune-cortexa15.inc
 require conf/machine/include/abcom-essential.inc

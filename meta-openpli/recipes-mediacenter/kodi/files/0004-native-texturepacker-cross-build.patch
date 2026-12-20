@@ -1,0 +1,22 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+Subject: [PATCH] Respect TexturePacker installable override when cross-compiling
+
+The cross build forces an internal TexturePacker build even when the recipe
+provides a native executable. This builds the tool with the target compiler but
+links native dependencies. Respect an explicit recipe override so the supplied
+native executable is used without building or shipping the internal tool.
+
+---
+diff --git a/cmake/modules/buildtools/FindTexturePacker.cmake b/cmake/modules/buildtools/FindTexturePacker.cmake
+--- a/cmake/modules/buildtools/FindTexturePacker.cmake
++++ b/cmake/modules/buildtools/FindTexturePacker.cmake
+@@ -59,7 +59,7 @@
+       # But skip shipping it if build architecture can be executed on host
+       # and TEXTUREPACKER_EXECUTABLE is found
+-      if(NOT (HOST_CAN_EXECUTE_TARGET AND TEXTUREPACKER_EXECUTABLE))
+-        set(INTERNAL_TEXTUREPACKER_INSTALLABLE TRUE CACHE BOOL "" FORCE)
++      if(NOT (HOST_CAN_EXECUTE_TARGET AND TEXTUREPACKER_EXECUTABLE) AND NOT DEFINED INTERNAL_TEXTUREPACKER_INSTALLABLE)
++        set(INTERNAL_TEXTUREPACKER_INSTALLABLE TRUE CACHE BOOL "")
+       endif()
+     endif()
+ 

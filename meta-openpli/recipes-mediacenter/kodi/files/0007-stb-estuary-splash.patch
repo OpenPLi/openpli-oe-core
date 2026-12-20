@@ -1,0 +1,26 @@
+From: Andy <github@zgemma.org>
+Subject: [PATCH] skin.estuary: show splash in Startup window
+
+The native startup splash is not visible on the HiSilicon Mali display path,
+although Kodi's GUI and GLES skin image rendering work. Keep the Startup
+window open briefly and draw the packaged splash as a normal skin image before
+opening Kodi's configured startup window.
+
+Upstream-Status: Inappropriate [OpenPLi STB display workaround]
+
+--- a/addons/skin.estuary/xml/Startup.xml
++++ b/addons/skin.estuary/xml/Startup.xml
+@@ -3,2 +3,11 @@
+-	<onload>ReplaceWindow($INFO[System.StartupWindow])</onload>
+-	<controls />
++	<onload>AlarmClock(SplashDelay,ReplaceWindow($INFO[System.StartupWindow]),00:00:05,silent)</onload>
++	<controls>
++		<control type="image">
++			<left>0</left>
++			<top>0</top>
++			<width>100%</width>
++			<height>100%</height>
++			<aspectratio>keep</aspectratio>
++			<texture>special://xbmc/media/splash.jpg</texture>
++		</control>
++	</controls>
