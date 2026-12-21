@@ -28,7 +28,7 @@ do_install:append() {
 			filename=${po##*/}
 			## remove everything after and including the "."
 			cc=${filename%%.*}
-			folder=${S}${pluginpath}/locale/${cc}/LC_MESSAGES
+			folder=${D}${pluginpath}/locale/${cc}/LC_MESSAGES
 			mkdir -p ${folder}
 			msgfmt -o ${folder}/${pluginname}.mo ${po}
 		done
