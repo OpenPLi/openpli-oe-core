@@ -6,10 +6,10 @@ LICENSE = "GPL-3.0-only"
 
 require conf/license/license-gplv2.inc
 
-inherit allarch pkgconfig gittag python3-compileall gettext
+inherit allarch pkgconfig gitpkgv python3-compileall gettext
 
 PV = "1.0.1+git"
-PKGV = "1.0.1+git${GITPKGVTAG}"
+PKGV = "1.0.1+git${GITPKGV}"
 
 SRC_URI = "git://github.com/pr2git/ComponentsCockpit.git;protocol=https;branch=openpli"
 
