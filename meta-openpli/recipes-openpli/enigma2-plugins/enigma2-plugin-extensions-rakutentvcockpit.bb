@@ -4,7 +4,7 @@ LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=1ebbd3e34237af26da5dc08a4e440464"
 HOMEPAGE = "https://github.com/OpenCockpit/RakutenTV"
 
-RDEPENDS:${PN} = "python3-multiprocessing python3-requests python3-zoneinfo"
+RDEPENDS:${PN} = "enigma2-plugin-extensions-componentscockpit python3-multiprocessing python3-requests python3-zoneinfo"
 
 inherit gitpkgv allarch gettext python3-compileall
 
