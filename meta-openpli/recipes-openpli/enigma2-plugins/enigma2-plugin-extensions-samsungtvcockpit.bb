@@ -33,6 +33,7 @@ do_install:append() {
 			msgfmt -o ${folder}/${pluginname}.mo ${po}
 		done
 	fi
+	rm -rf ${D}/${pluginpath}/data
 }
 
 FILES:${PN} = "/usr/*"
