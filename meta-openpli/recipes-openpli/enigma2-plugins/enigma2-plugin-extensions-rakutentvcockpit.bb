@@ -13,7 +13,7 @@ DEPENDS = "gettext-native"
 PV = "0.11.5"
 PKGV = "0.11.5+git${GITPKGV}"
 
-SRC_URI = "git://github.com/pr2/RakutenTVCockpit.git;protocol=https;branch=openpli"
+SRC_URI = "git://github.com/pr2git/RakutenTVCockpit.git;protocol=https;branch=openpli"
 
 do_install:append() {
 	install -d ${D}${pluginpath}
