@@ -10,8 +10,8 @@ inherit gitpkgv allarch gettext python3-compileall
 
 DEPENDS = "gettext-native"
 
-PV = "0.11.5"
-PKGV = "0.11.5+git${GITPKGV}"
+PV = "1.0.1"
+PKGV = "1.0.1+git${GITPKGV}"
 
 SRC_URI = "git://github.com/pr2git/RakutenTVCockpit.git;protocol=https;branch=openpli"
 
