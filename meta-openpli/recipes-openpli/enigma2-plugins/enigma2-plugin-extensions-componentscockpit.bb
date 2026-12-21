@@ -6,7 +6,7 @@ LICENSE = "GPL-3.0-only"
 
 require conf/license/license-gplv2.inc
 
-inherit pkgconfig gittag python3-compileall gettext
+inherit allarch pkgconfig gittag python3-compileall gettext
 
 PV = "1.0.1+git"
 PKGV = "1.0.1+git${GITPKGVTAG}"
