@@ -4,7 +4,7 @@ MAINTAINER = "oe-alliance team"
 LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
 
-inherit allarch gitpkgv
+inherit allarch gitpkgv python3-compileall
 
 # allarch sets INHIBIT_DEFAULT_DEPS, so "inherit gettext" adds nothing: ask for msgfmt directly
 DEPENDS += "gettext-native"
