@@ -87,6 +87,7 @@ OPTIONAL_PACKAGES += " \
 	gstplayer \
 	hddtemp \
 	hdparm \
+	hlsdl \
 	htop \
 	inadyn-mt \
 	inetutils \
