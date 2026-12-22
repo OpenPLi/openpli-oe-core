@@ -4,34 +4,42 @@ MAINTAINER = "oe-alliance team"
 LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
 
-inherit autotools-brokensep gitpkgv python3-compileall gettext
+inherit allarch gitpkgv
+
+# allarch sets INHIBIT_DEFAULT_DEPS, so "inherit gettext" adds nothing: ask for msgfmt directly
+DEPENDS += "gettext-native"
+RDEPENDS:${PN} = "dvbreader"
 
 SRC_URI = "git://github.com/oe-alliance/AutoBouquetsMaker.git;protocol=https;branch=master"
 SRC_URI:append = " file://add-dummy-boxbranding.patch"
 
-PV = "3.3+git"
-PKGV = "3.3+git${GITPKGV}"
+PV = "3.5+git"
+PKGV = "3.5+git${GITPKGV}"
 PR = "r0"
 
-EXTRA_OECONF = " \
-    BUILD_SYS=${BUILD_SYS} \
-    HOST_SYS=${HOST_SYS} \
-    STAGING_INCDIR=${STAGING_INCDIR} \
-    STAGING_LIBDIR=${STAGING_LIBDIR} \
-    "
+pluginpath = "${libdir}/enigma2/python/Plugins/SystemPlugins/AutoBouquetsMaker"
 
-DEPENDS = "enigma2"
-
-INSANE_SKIP:${PN} += "already-stripped ldflags"
-
-python populate_packages:prepend() {
-    enigma2_plugindir = bb.data.expand('${libdir}/enigma2/python/Plugins', d)
-    do_split_packages(d, enigma2_plugindir, '^(\w+/\w+)/[a-zA-Z0-9_]+.*$', 'enigma2-plugin-%s', '%s', recursive=True, match_path=True, prepend=True, extra_depends="enigma2")
-    do_split_packages(d, enigma2_plugindir, '^(\w+/\w+)/.*\.la$', 'enigma2-plugin-%s-dev', '%s (development)', recursive=True, match_path=True, prepend=True)
-    do_split_packages(d, enigma2_plugindir, '^(\w+/\w+)/.*\.a$', 'enigma2-plugin-%s-staticdev', '%s (static development)', recursive=True, match_path=True, prepend=True)
-    do_split_packages(d, enigma2_plugindir, '^(\w+/\w+)/(.*/)?\.debug/.*$', 'enigma2-plugin-%s-dbg', '%s (debug)', recursive=True, match_path=True, prepend=True)
-    do_split_packages(d, enigma2_plugindir, '^(\w+/\w+)/.*\/.*\.po$', 'enigma2-plugin-%s-po', '%s (translations)', recursive=True, match_path=True, prepend=True)
+do_compile() {
+	for po in ${S}/AutoBouquetsMaker/po/*.po; do
+		msgfmt -o ${B}/$(basename $po .po).mo $po
+	done
 }
+
+do_install() {
+	src=${S}/AutoBouquetsMaker
+	install -d ${D}${pluginpath}/scanner ${D}${pluginpath}/images ${D}${pluginpath}/providers ${D}${pluginpath}/custom
+	install -m 0644 $src/src/*.py $src/src/LICENSE $src/src/LICENSE.GPLv2 $src/src/README.txt ${D}${pluginpath}/
+	install -m 0644 $src/src/scanner/*.py ${D}${pluginpath}/scanner/
+	install -m 0644 $src/images/*.png ${D}${pluginpath}/images/
+	install -m 0644 $src/providers/*.xml ${D}${pluginpath}/providers/
+	install -m 0644 $src/custom/*.xml ${D}${pluginpath}/custom/
+	for po in $src/po/*.po; do
+		lang=$(basename $po .po)
+		install -D -m 0644 ${B}/$lang.mo ${D}${pluginpath}/locale/$lang/LC_MESSAGES/AutoBouquetsMaker.mo
+	done
+}
+
+FILES:${PN} = "${pluginpath}/"
 
 pkg_preinst:${PN}:prepend() {
 #!/bin/sh
