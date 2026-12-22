@@ -10,7 +10,7 @@ RDEPENDS:${PN} = "python3-pillow"
 
 inherit allarch gitpkgv python3-compileall
 
-PV = "1.2.9+git${SRCPV}"
+PV = "1.2.9+git"
 PKGV = "1.2.9+git${GITPKGV}"
 
 SRC_URI = "git://github.com/Belfagor2005/ForecaOne.git;protocol=https;branch=main"

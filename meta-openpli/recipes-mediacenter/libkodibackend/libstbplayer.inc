@@ -3,7 +3,7 @@ HOMEPAGE = "https://github.com/oe-alliance/stb-kodi-libstbplayer"
 LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=45071750435f2d50d503492ef8e003db"
 
-PV = "0.1.0+git${SRCPV}"
+PV = "0.1.0+git"
 SRC_URI = "git://github.com/oe-alliance/stb-kodi-libstbplayer.git;protocol=https;branch=main"
 SRCREV = "${AUTOREV}"
 inherit cmake

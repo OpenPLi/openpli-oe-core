@@ -10,7 +10,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 SRCREV = "b0fb2521cedeac8089de73c3b59fd15bda0e99e0"
 inherit gitpkgv python3native
  
-PV = "experimental-git${SRCPV}"
+PV = "experimental-git"
 PKGV = "experimental-git${GITPKGV}"
 PR = "r6"
 BRANCH = "vuplus_experimental"

@@ -11,7 +11,7 @@ SRC_URI = "git://code.vuplus.com/git/dvbapp.git;protocol=http;branch=${BRANCH} \
 inherit gitpkgv
 SRCREV = "9e71a84b987082e466bc6c9c3b58255748bfe338"
 PR = "r1"
-PV = "git${SRCPV}"
+PV = "git"
 PKGV = "git${GITPKGV}"
 
 RDEPENDS:${PN}  = "vuplus-opera-browser vuplus-hbbtv-dumpait"

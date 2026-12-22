@@ -2,7 +2,7 @@ DESCRIPTION = "iCAM (SoftCSA) descramble whitelist"
 MAINTAINER = "E2OpenPlugins"
 LICENSE = "CLOSED"
 
-PV = "2.1+git${SRCPV}"
+PV = "2.1+git"
 PKGV = "2.1+git${GITPKGV}"
 
 SRC_ORIGIN ?= "git://github.com/E2OpenPlugins/oscam-whitelist.git;protocol=https;branch=main"

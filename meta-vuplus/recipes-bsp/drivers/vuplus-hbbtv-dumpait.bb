@@ -14,7 +14,7 @@ DESTDIR = "enigma2/python/Plugins/Extensions/HbbTV"
 
 inherit gitpkgv
 SRCREV = "1adfdd7dadb760a8ff2107dce60e2f99ca74fa5d"
-PV = "git${SRCPV}"
+PV = "git"
 PR = "r2"
 PKGV = "git${GITPKGV}"
 PACKAGE_ARCH = "${MACHINE_ARCH}"

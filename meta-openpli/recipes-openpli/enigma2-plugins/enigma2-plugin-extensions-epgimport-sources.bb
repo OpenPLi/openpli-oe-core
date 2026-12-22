@@ -8,7 +8,7 @@ inherit gitpkgv allarch
 
 SRCREV = "${AUTOREV}"
 
-PV = "git${SRCPV}"
+PV = "git"
 PKGV = "git${GITPKGV}"
 
 SRC_ORIGIN ?= "git://github.com/doglover3920/EPGimport-Sources.git;protocol=https;branch=main"
