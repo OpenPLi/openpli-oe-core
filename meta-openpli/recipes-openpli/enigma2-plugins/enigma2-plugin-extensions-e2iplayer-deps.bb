@@ -4,8 +4,9 @@ inherit allarch python3-compileall
 require conf/license/license-gplv2.inc
 
 RRECOMMENDS:${PN} = " \
-	ffmpeg \
+	cmdwrapper \
 	exteplayer3 \
+	ffmpeg \
 	gstplayer \
 	wget \
 	hlsdl \
