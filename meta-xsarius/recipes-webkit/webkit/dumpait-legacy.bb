@@ -1,6 +1,6 @@
 SUMMARY = "dumpait"
 PRIORITY = "required"
-LICENSE = "BSD-3-Clause & LGPL-2.0-or-later"
+LICENSE = "GPL-3.0-only"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=84dcc94da3adb52b53ae4fa38fe49e5d"
 COMPATIBLE_MACHINE = "^(galaxy|revo)4k$"
 
@@ -13,7 +13,8 @@ PR = "r0"
 
 DEPENDS = "libdvbsi++"
 
-SRC_URI = "git://github.com/oe-alliance/dumpait-legacy.git;protocol=https;branch=master"
+SRC_URI = "git://github.com/oe-alliance/dumpait-legacy.git;protocol=https;branch=master \
+            file://scanner-add-file-mode.patch"
 
 DESTDIR = "enigma2/python/Plugins/Extensions/HbbTV"
 
