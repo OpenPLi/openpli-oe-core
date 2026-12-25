@@ -3,8 +3,8 @@ HOMEPAGE = "http://www.webkitgtk.org/"
 BUGTRACKER = "http://bugs.webkit.org/"
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 COMPATIBLE_MACHINE = "^(galaxy|revo)4k$"
-
 LICENSE = "BSD-3-Clause & LGPL-2.0-or-later"
+
 LIC_FILES_CHKSUM = "\
 	file://Source/WebCore/rendering/RenderApplet.h;endline=22;md5=fb9694013ad71b78f8913af7a5959680 \
 	file://Source/WebKit/gtk/webkit/webkit.h;endline=21;md5=b4fbe9f4a944f1d071dba1d2c76b3351 \
@@ -12,7 +12,7 @@ LIC_FILES_CHKSUM = "\
 	"
 
 DEPENDS = "glib-2.0 glib-2.0-native gettext-native enchant2 libsoup-2.4 curl libxml2 cairo libidn2 gnutls gtk+ \
-           gstreamer1.0 gstreamer1.0-plugins-base flex-native bison-native gperf-native sqlite3 pango"
+           gstreamer1.0 gstreamer1.0-plugins-base flex-native bison-native gperf-native sqlite3 pango python3-setuptools-native"
 
 SRCREV = "${AUTOREV}"
 PV = "1.1+git"
@@ -24,7 +24,7 @@ SRC_URI = "git://github.com/oe-alliance/webkit.org.git;protocol=https;branch=mas
         file://0001-fix-build-with-bison-3.7.patch \
         file://0002-fix-build-with-gcc11.patch \
         file://0003-fix-build-with-glib-2.7x.patch \
-		"
+"
 
 inherit autotools lib_package gtk-doc pkgconfig perlnative python3native gitpkgv
 
