@@ -8,7 +8,7 @@ inherit allarch gitpkgv python3-compileall
 
 # allarch sets INHIBIT_DEFAULT_DEPS, so "inherit gettext" adds nothing: ask for msgfmt directly
 DEPENDS += "gettext-native"
-RDEPENDS:${PN} = "dvbreader"
+RDEPENDS:${PN} = "dvbreader python3-six"
 
 SRC_URI = "git://github.com/oe-alliance/AutoBouquetsMaker.git;protocol=https;branch=master"
 SRC_URI:append = " file://add-dummy-boxbranding.patch"
