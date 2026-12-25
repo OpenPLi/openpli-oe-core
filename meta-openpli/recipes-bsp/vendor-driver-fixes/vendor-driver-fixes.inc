@@ -12,8 +12,6 @@ SRC_URI += " \
     file://patch_dvb_bcm7444_audio.py \
     file://patch_dvb_video_window.py \
 "
-UNPACKDIR = "${WORKDIR}"
-
 vendor_driver_apply_patch() {
     patch_script="$1"
     shift
