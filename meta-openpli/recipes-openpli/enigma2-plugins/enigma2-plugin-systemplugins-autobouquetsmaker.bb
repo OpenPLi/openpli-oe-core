@@ -11,7 +11,6 @@ DEPENDS += "gettext-native"
 RDEPENDS:${PN} = "dvbreader python3-six"
 
 SRC_URI = "git://github.com/oe-alliance/AutoBouquetsMaker.git;protocol=https;branch=master"
-SRC_URI:append = " file://add-dummy-boxbranding.patch"
 
 PV = "3.5+git"
 PKGV = "3.5+git${GITPKGV}"
