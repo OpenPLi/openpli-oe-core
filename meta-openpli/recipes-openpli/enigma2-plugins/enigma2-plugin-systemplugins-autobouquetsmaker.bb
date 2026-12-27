@@ -12,8 +12,8 @@ RDEPENDS:${PN} = "dvbreader"
 
 SRC_URI = "git://github.com/oe-alliance/AutoBouquetsMaker.git;protocol=https;branch=master"
 
-PV = "3.5+git"
-PKGV = "3.5+git${GITPKGV}"
+PV = "3.6+git"
+PKGV = "3.6+git${GITPKGV}"
 PR = "r0"
 
 pluginpath = "${libdir}/enigma2/python/Plugins/SystemPlugins/AutoBouquetsMaker"
