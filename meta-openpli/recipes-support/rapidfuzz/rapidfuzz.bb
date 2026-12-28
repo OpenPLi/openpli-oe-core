@@ -1,6 +1,6 @@
 DESCRIPTION = "RapidFuzz provides libraries for fuzzy string matching in various programming languages."
 LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=dcd1023081943827dd63f01dc3fda218"
+LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=90c7579ca79d08b879e982b9295eb1c7"
 
 DEPENDS = "python3-cython-native"
 
