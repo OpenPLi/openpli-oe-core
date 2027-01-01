@@ -3,7 +3,7 @@ MAINTAINER = "catalinii"
 require conf/license/openpli-gplv2.inc
 
 HOMEPAGE = "https://minisatip.org/"
-DEPENDS = "libdvbcsa openssl nlohmann-json"
+DEPENDS = "libdvbcsa openssl"
 RDEPENDS:${PN} = "libdvbcsa openssl"
 
 SRC_URI = " \
@@ -23,6 +23,8 @@ INITSCRIPT_NAME = "minisatip"
 INITSCRIPT_PARAMS = "defaults 80"
 
 EXTRA_OECONF = "--disable-netcv"
+
+EXTRA_OECMAKE:append = "-DFETCHCONTENT_FULLY_DISCONNECTED=OFF"
 
 do_configure:prepend () {
 }
