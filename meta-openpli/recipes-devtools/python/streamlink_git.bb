@@ -3,7 +3,7 @@ DESCRIPTION = "Streamlink is a command-line utility that pipes video streams fro
 HOMEPAGE = "https://github.com/streamlink/streamlink"
 SECTION = "devel/python"
 LICENSE = "BSD-2-Clause"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=ca97af75b78809a5c401f63ead0f59f2"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=f4fc57ccf2dcd3b1776321da580fde38"
 
 DEPENDS += "python3-versioningit-native"
 
