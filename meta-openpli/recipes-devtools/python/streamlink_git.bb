@@ -3,7 +3,7 @@ DESCRIPTION = "Streamlink is a command-line utility that pipes video streams fro
 HOMEPAGE = "https://github.com/streamlink/streamlink"
 SECTION = "devel/python"
 LICENSE = "BSD-2-Clause"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=ca97af75b78809a5c401f63ead0f59f2"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=f4fc57ccf2dcd3b1776321da580fde38"
 
 DEPENDS += "python3-versioningit-native"
 
@@ -26,10 +26,10 @@ RDEPENDS:${PN} = "python3-core \
 	python3-trio-websocket \
 "
 
-inherit setuptools3 python3-dir python3-compileall gitpkgv
+inherit setuptools3 python3-dir python3-compileall pkgconfig gittag
 
-PV = "8.2.1+git"
-PKGV = "8.2.1+git${GITPKGV}"
+PV = "git"
+PKGV = "${GITPKGVTAG}"
 
 SRCREV_plugins = "${AUTOREV}"
 SRCREV_FORMAT = "streamlink"
