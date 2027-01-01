@@ -1,0 +1,45 @@
+From d3d9bb7e151238c0650b2bf522252809ced23ac3 Mon Sep 17 00:00:00 2001
+From: OpenPLi <openpli@openpli.org>
+Date: Fri, 1 Jan 2027 00:00:00 +0000
+Subject: [PATCH] Use find_package(nlohmann_json) instead of FetchContent
+
+Yocto/OpenEmbedded sets FETCHCONTENT_FULLY_DISCONNECTED=ON to prevent
+network access during the build. This causes FetchContent_MakeAvailable
+to silently skip the download, so the imported target
+nlohmann_json::nlohmann_json is never created and target_link_libraries
+fails with:
+
+    Target "minisatip" links to:
+      nlohmann_json::nlohmann_json
+    but the target was not found.
+
+Use find_package(nlohmann_json REQUIRED) instead, which picks up the
+config that is installed into the recipe sysroot via DEPENDS =
+"nlohmann-json".
+
+Upstream-Status: Inappropriate [OE-specific]
+Signed-off-by: OpenPLi <openpli@openpli.org>
+---
+ CMakeLists.txt | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e68009c..a50a7ed 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -99,14 +99,8 @@ endif()
+ if(POLICY CMP0135)
+     cmake_policy(SET CMP0135 NEW)
+ endif()
+-include(FetchContent)
+ set(JSON_SystemInclude ON)
+-FetchContent_Declare(nlohmann_json
+-    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+-    URL_HASH SHA256=42f6e95cad6ec532fd372391373363b62a14af6d771056dbfc86160e6dfff7aa
+-    TLS_VERIFY TRUE
+-)
+-FetchContent_MakeAvailable(nlohmann_json)
++find_package(nlohmann_json REQUIRED)
+ 
+ find_package(Threads REQUIRED)
+ set(MINISATIP_LIBS Threads::Threads)
