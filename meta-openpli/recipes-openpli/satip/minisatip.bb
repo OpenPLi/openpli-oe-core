@@ -3,7 +3,7 @@ MAINTAINER = "catalinii"
 require conf/license/openpli-gplv2.inc
 
 HOMEPAGE = "https://minisatip.org/"
-DEPENDS = "libdvbcsa openssl"
+DEPENDS = "libdvbcsa openssl nlohmann-json"
 RDEPENDS:${PN} = "libdvbcsa openssl"
 
 SRC_URI = " \
