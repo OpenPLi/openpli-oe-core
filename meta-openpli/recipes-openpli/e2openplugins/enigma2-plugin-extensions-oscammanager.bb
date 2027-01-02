@@ -13,10 +13,6 @@ PKGV = "1.2+git${GITPKGV}"
 VER = "1.2"
 PR = "r0"
 
-RPROVIDES:${PN} += "enigma2-plugin-extensions-oscamstatus"
-RREPLACES:${PN} += "enigma2-plugin-extensions-oscamstatus"
-RCONFLICTS:${PN} += "enigma2-plugin-extensions-oscamstatus"
-
 SRC_URI = "git://github.com/OwnerPlugins/OscamManager.git;protocol=https;branch=main"
 
 
