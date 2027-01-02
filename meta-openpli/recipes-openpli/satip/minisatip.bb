@@ -18,8 +18,8 @@ PV = "git"
 PKGV = "${GITPKGVTAG}"
 
 
-S = "${WORKDIR}/git"
-BUILD = "${WORKDIR}/git"
+S = "${UNPACKDIR}/git"
+BUILD = "${UNPACKDIR}/git"
 
 inherit cmake update-rc.d pkgconfig gittag
 
