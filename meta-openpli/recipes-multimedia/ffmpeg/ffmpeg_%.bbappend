@@ -1,5 +1,8 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/${PN}:"
 
+PACKAGECONFIG:append = " openssl"
+RDEPENDS:libavformat:append = " ca-certificates"
+
 SRC_URI += "file://0001-makefile-add-demux-header.patch \
             file://0002-fix-mpegts.patch \
             file://0003-allow-to-choose-rtmp-impl-at-runtime.patch \
@@ -42,6 +45,7 @@ EXTRA_FFCONF = " \
     --enable-protocol=http \
     --enable-protocol=rtmp \
     --enable-demuxer=dash \
+    --enable-demuxer=hls \
     --enable-demuxer=rtsp \
     \
     --disable-muxers \
@@ -92,4 +96,5 @@ EXTRA_FFCONF = " \
     ${@bb.utils.contains("TARGET_ARCH", "mipsel", "--enable-mipsfpu --extra-libs=-latomic --disable-mips32r5 --disable-mipsdsp --disable-mipsdspr2 \
                                        --disable-loongson2 --disable-loongson3 --disable-mmi --disable-msa", "", d)} \
     ${@bb.utils.contains("TARGET_ARCH", "arm", "--enable-armv6 --enable-armv6t2 --enable-vfp --enable-neon", "", d)} \
+    --enable-protocol=https \
     "
