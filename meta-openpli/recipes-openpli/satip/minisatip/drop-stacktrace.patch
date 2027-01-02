@@ -1,0 +1,28 @@
+From 18ddb9357dd37c082688092515f894c33213fff2 Mon Sep 17 00:00:00 2001
+From: Hains van den Bosch <hainsvdbosch@ziggo.nl>
+Date: Sun, 22 Feb 2026 16:30:39 +0100
+Subject: [PATCH] minisatip: Switch to cmkae build system and reinstate to feed
+
+---
+ src/utils.cpp | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/src/utils.cpp b/src/utils.cpp
+index 264fbc0..b80dfce 100644
+--- a/src/utils.cpp
++++ b/src/utils.cpp
+@@ -237,13 +237,7 @@ void set_signal_handler(char *argv0) {
+ }
+ 
+ void print_trace(void) {
+-#ifndef DISABLE_CXX23
+-    const std::stacktrace trace = std::stacktrace::current();
+-    LOG0("Stack trace:\n%s", std::to_string(trace).c_str());
+-#else
+-    LOG("C++ compiler does not support C++23 standard and stacktrace support "
+-        "is missing");
+-#endif
++    LOG("No stacktrace support compiled in");
+ }
+ 
+ extern std::atomic<int> run_loop;
