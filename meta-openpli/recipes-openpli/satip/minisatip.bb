@@ -10,7 +10,6 @@ RDEPENDS:${PN} = "libdvbcsa openssl"
 SRC_URI = " \
     git://github.com/catalinii/minisatip.git;protocol=https;branch=master; \
     file://0001-use-find_package-for-nlohmann_json.patch \
-    file://drop-stacktrace.patch \
     file://minisatip.sh \
     "
 
