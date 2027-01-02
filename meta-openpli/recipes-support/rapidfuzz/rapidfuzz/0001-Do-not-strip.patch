@@ -1,0 +1,25 @@
+From 142767673c0e5bd31d055ac59f62de9a486bb32c Mon Sep 17 00:00:00 2001
+From: OpenEmbedded <oe.patch@oe>
+Date: Thu, 31 Dec 2026 14:22:36 +0000
+Subject: [PATCH] pyproject.toml: Do not strip during build
+
+Set build type to RelWithDebInfo and disable scikit-build-core's
+internal strip step, so bitbake/Yocto can properly split debug
+symbols into the -dbg package.
+---
+ pyproject.toml | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 2c9ba20..a61c8db 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -40,6 +40,8 @@ tests = "rapidfuzz.__pyinstaller:get_PyInstaller_tests"
+ 
+ [tool.scikit-build]
+ minimum-version = "build-system.requires"
++cmake.build-type = "RelWithDebInfo"
++install.strip = false
+ sdist.include = [
+   "src/rapidfuzz/*.cxx",
+   "src/rapidfuzz/distance/*.cxx",
